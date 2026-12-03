@@ -599,6 +599,8 @@ video.tip-media { aspect-ratio: 900 / 738; object-fit: contain; background: #fff
   visibility: hidden; opacity: 0; translate: 0 4px; transition: opacity .15s, translate .15s, visibility 0s .15s;
   pointer-events: none;
 }
-.opt-pair:has(.info-i:hover, .info-i:focus) > .info-tip {
-  visibility: visible; opacity: 1; translate: 0 0; transition: opacity .15s, translate .15s;
+/* 폰은 탭 뒤에도 :hover가 남아서(아이폰) 호버는 마우스에서만 */
+.opt-pair:has(.info-i:focus) > .info-tip { visibility: visible; opacity: 1; translate: 0 0; transition: opacity .15s, translate .15s; }
+@media (hover: hover) and (pointer: fine) {
+  .opt-pair:has(.info-i:hover) > .info-tip { visibility: visible; opacity: 1; translate: 0 0; transition: opacity .15s, translate .15s; }
 }

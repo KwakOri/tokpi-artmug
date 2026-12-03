@@ -164,8 +164,12 @@
       l.innerHTML = '<input type="checkbox" value="' + o.id + '"><b>' + (o.short || o.label) +
         (o.info ? '<span class="info-i" tabindex="0" role="button" aria-label="' + o.label + ' 안내" aria-describedby="info-' + o.id + '">!</span>' : '') +
         '</b><em class="opt-price">' + optPrice(o) + '</em>';
-      /* 아이콘을 눌러도(탭) 버튼이 켜지지 않게: 열고 닫기는 CSS(:hover·:focus)가 한다 */
-      if (o.info) $('.info-i', l).addEventListener('click', function (e) { e.preventDefault(); });
+      /* 아이콘을 눌러도(탭) 버튼이 켜지지 않게: 열기는 CSS(:hover·:focus)가 하고, 열린 채 다시 탭하면 닫는다 */
+      if (o.info) (function (ic) {
+        var was = false;
+        ic.addEventListener('pointerdown', function () { was = document.activeElement === ic; });
+        ic.addEventListener('click', function (e) { e.preventDefault(); if (was) ic.blur(); });
+      })($('.info-i', l));
     } else {
       l.className = 'opt';
       l.innerHTML = '<span class="opt-text"><b>' + o.label + '</b>' + (o.note ? '<small>' + o.note + '</small>' : '') + '</span>' +
@@ -294,6 +298,11 @@
   }
   pop.addEventListener('click', function (e) { if (e.target === pop || e.target.closest('.tip-pop-close')) closePop(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closePop(); });
+  /* 아이폰 사파리는 빈 곳을 탭해도 포커스가 남으니, 「!」 밖을 누르면 안내를 닫는다 */
+  document.addEventListener('pointerdown', function (e) {
+    var a = document.activeElement;
+    if (a && a.classList && a.classList.contains('info-i') && e.target !== a) a.blur();
+  });
 
   var hoverable = window.matchMedia('(hover: hover) and (pointer: fine)');
   C.options.forEach(function (o) {
