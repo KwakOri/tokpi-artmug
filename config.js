@@ -2,7 +2,7 @@
  * 가격·기간·옵션은 여기만 고치면 페이지 전체(구성·가격, 신청 양식)에 반영된다.
  * price·value가 null이면 「가격 준비 중」으로 보이고, 견적은 고른 것의 가격이 다 정해져야 금액을 보여 준다.
  * 아트머그 상품 정보 칸(가격·작업 기간)과 숫자를 맞출 것.
- * 2026-12-03 주인 옵션표로 가격 갱신(큐 #163).
+ * 2026-11-02 가격은 임시값(주인 요청으로 임의 입력). 확정되면 고칠 것.
  */
 window.TOKPI_CONFIG = {
   revision: 2,
@@ -20,25 +20,24 @@ window.TOKPI_CONFIG = {
    * deadline: 켜면 고른 구성 아래에 보여 줄 마감 문구. 작업 기간은 슬롯에 따라 정해져서 따로 적지 않는다.
    * parent: 이 옵션이 들어가는 상위 옵션. 상위 옵션 아래에 들여 써서 보이고, 켜면 상위 옵션도 켜지고, 상위를 끄면 같이 꺼진다.
    * pair: 같은 값끼리 칸 하나(제목은 아래 pairs)에 묶여 버튼처럼 나란히 놓이고, 하나만 고를 수 있다. short: 그 안에 보일 짧은 이름.
-   * info: pair 버튼 이름 옆에 「!」 동그라미 아이콘을 붙이고, 마우스를 올리거나(폰은 탭) 칸 위에 이 안내를 띄운다(CSS만, :hover·:focus).
- * ask: true면 가격 칸에 「별도 문의」로 보이고, 견적 합계에는 넣지 않고 「+ 별도 문의」만 붙인다.
+   * ask: true면 가격 칸에 「별도 문의」로 보이고, 견적 합계에는 넣지 않고 「+ 별도 문의」만 붙인다.
    * tip: 옵션에 마우스를 올리면 위쪽 말풍선에(폰은 「?」 버튼 팝업에) 띄울 미리보기. 없으면 말풍선을 안 띄운다.
    *   text: 한 줄 설명 · cls: 말풍선에 붙일 class(tip-chat은 폰 팝업에서 채팅 이미지를 좌우로 엇갈려 작게). 이미지가 둘 이상이면 PC 말풍선은 넓어지고 가로로 늘어놓는다 · img: 이미지 주소(여러 장이면 배열) · video: 확장자 뺀 주소(.webm·.mp4·.jpg를 같이 둔다) · html: 직접 그린 HTML
    *   이미지·영상은 assets/tips/ 아래. 지금 것은 assets/live/miruru.html 화면에서 잘라 냈다.
    */
   options: [
-    { id: 'cards', label: '구독·후원 카드', preview: 'cards', kind: 'won', value: 40000, tip: { text: '구독·후원이 오면 이런 카드가 떠요', img: ['assets/tips/sub.webp?v=4', 'assets/tips/don.webp?v=4'] } },
-    { id: 'anim', label: '구독·후원 카드 애니메이션 추가', preview: 'fx', parent: 'cards', kind: 'won', value: 30000, tip: { text: '카드에 애니메이션을 추가합니다', video: ['assets/tips/fx-v7', 'assets/tips/gold-v2'] } },
-    { id: 'tiers', label: '금액별 후원 카드', preview: 'tiers', parent: 'cards', kind: 'tier', ask: true, value: 30000, tiers: [], bounds: [10000, 100000], tip: { text: '구간마다 카드 디자인이 하나씩 늘어요', html: '<div class="tip-tiers"><span class="g0"><b>기본 카드</b>0원~</span><span class="g1"><b>카드 2</b>1만 원~</span><span class="g2"><b>카드 3</b>10만 원~</span></div>' } },
+    { id: 'cards', label: '구독·후원 카드', preview: 'cards', kind: 'won', value: 30000, tip: { text: '구독·후원이 오면 이런 카드가 떠요', img: ['assets/tips/sub.webp?v=4', 'assets/tips/don.webp?v=4'] } },
+    { id: 'anim', label: '구독·후원 카드 애니메이션 추가', preview: 'fx', parent: 'cards', kind: 'won', value: 20000, tip: { text: '카드에 애니메이션을 추가합니다', video: ['assets/tips/fx-v7', 'assets/tips/gold-v2'] } },
+    { id: 'tiers', label: '금액별 후원 카드', preview: 'tiers', parent: 'cards', kind: 'tier', value: 30000, tiers: [], bounds: [10000, 100000], tip: { text: '구간마다 카드 디자인이 하나씩 늘어요', html: '<div class="tip-tiers"><span class="g0"><b>기본 카드</b>0원~</span><span class="g1"><b>카드 2</b>1만 원~</span><span class="g2"><b>카드 3</b>10만 원~</span></div>' } },
     { id: 'roles', label: '스트리머·구독자 채팅 따로', preview: 'roles', kind: 'won', value: 30000, tip: { cls: 'tip-chat', text: '시청자·스트리머·구독자마다 이름표와 말풍선이 달라요', img: ['assets/tips/viewer.webp?v=3', 'assets/tips/streamer.webp?v=3', 'assets/tips/subchat.webp?v=3'] } },
     { id: 'random', label: '랜덤 요소 추가', preview: 'random', ask: true, tip: { text: '같은 채팅도 올 때마다 조금씩 달라요', html: '<div class="tip-random"><p><b>장식 랜덤</b><span>★</span><span>♥</span><span>✦</span><small>장식 하나당 +1만 원</small></p><p><b>카드 통째로 랜덤·이스터에그</b><span class="wide">가끔 전혀 다른 깜짝 카드가 떠요</span><small>+2~3만 원 선</small></p></div>' } },
-    /* 빠른 마감은 두 단계 중 하나만(3일 이내는 주인 12/03 옵션표에서 빠짐) */
+    /* 빠른 마감은 세 단계 중 하나만 */
+    { id: 'rush3', label: '빠른 마감 3일 이내', short: '3일 이내', pair: 'rush', kind: 'percent', value: 200, deadline: '결제일 기준 3일 안에 완성' },
     { id: 'rush7', label: '빠른 마감 7일 이내', short: '7일 이내', pair: 'rush', kind: 'percent', value: 100, deadline: '결제일 기준 7일 안에 완성' },
-    { id: 'rush14', label: '빠른 마감 14일 이내', short: '14일 이내', pair: 'rush', kind: 'percent', value: 50, deadline: '결제일 기준 14일 안에 완성' },
-    { id: 'private', label: '포트폴리오 비공개', short: '비공개', pair: 'portfolio', kind: 'won', value: 40000 },
-    /* 미루기를 켜면 신청 양식에 「공개 희망일」 칸이 나온다. info: 이름 옆 「!」 아이콘에 띄울 안내(줄바꿈은 \n) */
-    { id: 'delay', label: '포트폴리오 미루기', short: '미루기', pair: 'portfolio', kind: 'won', value: 20000,
-      info: '작업 마감 예정일 기준으로 60일까지는 미루기 옵션 추가 없이 미루기 가능.\n마감 예정일보다 빨리 작업이 완료되어도 미루기는 마감 예정일 기준으로 계산.' },
+    { id: 'rush14', label: '빠른 마감 2주 이내', short: '2주 이내', pair: 'rush', kind: 'percent', value: 50, deadline: '결제일 기준 2주 안에 완성' },
+    { id: 'private', label: '포트폴리오 비공개', short: '비공개', pair: 'portfolio', kind: 'won', value: 30000 },
+    /* 공개 미루기를 켜면 신청 양식에 「공개 희망일」 칸이 나온다 */
+    { id: 'delay', label: '포트폴리오 공개 미루기', short: '공개 미루기', pair: 'portfolio', kind: 'won', value: 10000 },
   ],
   /* pair로 묶인 칸의 제목 */
   pairs: { rush: '빠른 마감', portfolio: '포트폴리오' },

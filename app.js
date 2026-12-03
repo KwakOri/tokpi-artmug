@@ -161,11 +161,7 @@
     if (o.pair) {
       /* 묶음 칸 안의 버튼: 누르면 켜지고 다시 누르면 꺼진다 */
       l.className = 'seg-opt';
-      l.innerHTML = '<input type="checkbox" value="' + o.id + '"><b>' + (o.short || o.label) +
-        (o.info ? '<span class="info-i" tabindex="0" role="button" aria-label="' + o.label + ' 안내" aria-describedby="info-' + o.id + '">!</span>' : '') +
-        '</b><em class="opt-price">' + optPrice(o) + '</em>';
-      /* 아이콘을 눌러도(탭) 버튼이 켜지지 않게: 열고 닫기는 CSS(:hover·:focus)가 한다 */
-      if (o.info) $('.info-i', l).addEventListener('click', function (e) { e.preventDefault(); });
+      l.innerHTML = '<input type="checkbox" value="' + o.id + '"><b>' + (o.short || o.label) + '</b><em class="opt-price">' + optPrice(o) + '</em>';
     } else {
       l.className = 'opt';
       l.innerHTML = '<span class="opt-text"><b>' + o.label + '</b>' + (o.note ? '<small>' + o.note + '</small>' : '') + '</span>' +
@@ -198,14 +194,6 @@
         $(o.preview || o.design ? '#visualOpts' : '#extraOpts').appendChild(pairs[o.pair]);
       }
       $('.seg', pairs[o.pair]).appendChild(g);
-      if (o.info) {
-        var it = document.createElement('p');
-        it.className = 'info-tip';
-        it.id = 'info-' + o.id;
-        it.setAttribute('role', 'tooltip');
-        it.textContent = o.info;
-        pairs[o.pair].appendChild(it);
-      }
     } else {
       $(o.preview || o.design ? '#visualOpts' : '#extraOpts').appendChild(g);
     }
