@@ -214,11 +214,22 @@
       }
       $('.seg', pairs[o.pair]).appendChild(g);
       if (o.info) {
-        var it = document.createElement('p');
+        var it = document.createElement('div');
         it.className = 'info-tip';
         it.id = 'info-' + o.id;
         it.setAttribute('role', 'tooltip');
-        it.textContent = o.info;
+        var T = o.infoTimeline, tl = '';
+        if (T) {
+          /* 눈금표: 줄 하나, 눈금 아래 이름, 강조 구간 위에 기간. 양 끝 이름은 안쪽으로 붙여 칸 밖으로 안 나가게 */
+          tl = '<div class="tl" aria-hidden="true"><span class="tl-line"></span>' +
+            (T.span ? '<span class="tl-span" style="left:' + T.span.from + '%;right:' + (100 - T.span.to) + '%"><b>' + T.span.label + '</b></span>' : '') +
+            T.ticks.map(function (k, n) {
+              var edge = n === 0 ? ' is-first' : n === T.ticks.length - 1 ? ' is-last' : '';
+              return '<span class="tl-tick' + edge + (k.soft ? ' is-soft' : '') + '" style="left:' + k.at + '%"><i>' + k.label + '</i></span>';
+            }).join('') + '</div>';
+        }
+        it.innerHTML = tl + '<p class="info-text"></p>';
+        $('.info-text', it).textContent = o.info;
         pairs[o.pair].appendChild(it);
       }
     } else {
