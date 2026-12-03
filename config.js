@@ -60,12 +60,12 @@ window.TOKPI_CONFIG = {
   credits: {
     witch: { name: '할로윈 이벤트', x: null, avatar: null },
     ghost: { name: '할로윈 이벤트', x: null, avatar: null },
-    miruru: { name: '시로우미 미루루', x: null, avatar: null },
-    myuchalin: { name: '슈엘 에버린', x: null, avatar: null }, // 뮤차린: 트위터는 주인이 나중에 넣음
-    lilith: { name: '베니 리리스', x: null, avatar: null }, // 리리스: 트위터는 주인이 나중에 넣음
+    miruru: { name: '시로우미 미루루님', x: null, avatar: null },
+    myuchalin: { name: '슈엘 에버린님', x: null, avatar: null }, // 뮤차린: 트위터는 주인이 나중에 넣음
+    lilith: { name: '베니 리리스님', x: null, avatar: null }, // 리리스: 트위터는 주인이 나중에 넣음
     t0day: { name: '비공개', x: null, avatar: null }, // t0day: 트위터는 주인이 나중에 넣음
-    godo: { name: '마누', x: null, avatar: null }, // 고도: 트위터는 주인이 나중에 넣음
-    tsukinekibi: { name: '츠키네 키비', x: null, avatar: null }, // 츠키네키비: 트위터는 주인이 나중에 넣음
+    godo: { name: '마누님', x: null, avatar: null }, // 고도: 트위터는 주인이 나중에 넣음
+    tsukinekibi: { name: '츠키네 키비님', x: null, avatar: null }, // 츠키네키비: 트위터는 주인이 나중에 넣음
   },
   /*
    * 슬롯: 구글 시트 「공개」 탭을 웹에 CSV로 게시한 주소(파일 > 공유 > 웹에 게시 > 공개 탭 · CSV).
