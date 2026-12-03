@@ -181,6 +181,9 @@ p { margin: 0; }
 }
 .chat-card[data-bg="witch"] .chat-screen { background-image: url(assets/backdrop-witch.jpg); }
 .chat-card[data-bg="ghost"] .chat-screen { background-image: url(assets/backdrop-ghost.jpg); }
+/* godo 영상은 500×800(5:8)·흰 바탕이라 9:16 칸에 잘리지 않게 넣고 남는 위아래를 흰색으로 채운다. */
+.chat-card[data-bg="godo"] .chat-screen { background: #fff; }
+.chat-card[data-bg="godo"] .chat-screen video { object-fit: contain; }
 .chat-screen video { display: block; width: 100%; height: 100%; object-fit: cover; }
 .chat-card figcaption { margin-top: 14px; min-height: 34px; display: flex; justify-content: center; }
 .credit {
