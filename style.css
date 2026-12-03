@@ -65,6 +65,7 @@ p { margin: 0; }
   padding: 8px 10px 8px 36px;
 }
 .brand { display: flex; align-items: center; gap: 8px; text-decoration: none; font-family: var(--display); font-size: 22px; }
+.brand img { display: block; height: 30px; width: auto; }
 .nav-links { display: flex; gap: 4px; margin-left: auto; }
 .nav-links a {
   text-decoration: none; font-weight: 600; font-size: 15px;
@@ -438,6 +439,7 @@ a.credit:hover b { text-decoration: underline; }
   body { font-size: 15px; }
   .nav { display: none; } /* 모바일에서는 상단 바(로고·신청 양식)를 숨긴다 */
   .brand { font-size: 19px; }
+  .brand img { height: 26px; }
   .hero h1 { font-size: 40px; }
   .promo b { font-size: 22px; }
   .lead { font-size: 16px; }
