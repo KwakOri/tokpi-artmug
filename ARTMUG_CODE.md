@@ -39,6 +39,10 @@
 - 폰처럼 좁아서 카드가 140px보다 작아질 때는 2장(더 좁으면 1장)씩 같은 규칙으로 넘긴다. 숫자는 `app.js`의 `PER`·`MIN_W`.
 - 지금 페이지에 보이는 카드의 영상만 재생하고 나머지는 멈춘다.
 
+## 섹션 이름 알약(kicker) 색
+
+- PREVIEW·PROCESS·NOTICE는 오렌지, BUILD·SLOT·ORDER FORM은 보라(기본). 새 섹션을 오렌지로 하려면 `<span class="kicker kicker-orange">`처럼 `kicker-orange` 클래스를 붙인다(`style.css`의 `.kicker-orange`).
+
 ## 가격을 정하면
 
 `config.js`의 `price`·`omakase`·옵션 `value`를 채우고, 오마카세를 보이려면 `showOmakase: true`로 바꾼다.
