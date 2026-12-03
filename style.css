@@ -164,14 +164,29 @@ p { margin: 0; }
 .sec-head p { margin-top: 12px; color: var(--muted); font-size: 17px; }
 .sec-night .sec-head p { color: var(--on-night); }
 
-/* preview gallery: 세로로 긴 채팅창을 옆으로 늘어놓는다. 많아지면 가로로 넘겨 본다. */
+/* preview gallery: 세로로 긴 채팅창을 한 번에 최대 3장씩 보여 주고 ◀ ▶로 넘긴다(app.js가 --cw·이동량 계산). */
+.carousel { --cw: 250px; display: flex; align-items: center; justify-content: center; gap: 14px; }
+.car-view {
+  flex: 1 1 0; min-width: 0; max-width: 830px; overflow: hidden;
+  padding: 10px 12px 22px; touch-action: pan-y;
+}
 .gallery {
   display: flex; justify-content: center; gap: 28px;
-  overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: thin;
-  padding: 8px 8px 22px; margin: 0 -8px;
+  transition: transform .45s cubic-bezier(.22, .8, .3, 1); will-change: transform;
 }
-.gallery.is-scroll { justify-content: flex-start; }
-.chat-card { flex: none; width: 250px; margin: 0; scroll-snap-align: center; }
+.carousel.is-paged .gallery { justify-content: flex-start; }
+.chat-card { flex: none; width: var(--cw); margin: 0; }
+.car-btn {
+  flex: none; width: 48px; height: 48px; border-radius: 50%; padding: 0;
+  display: grid; place-items: center; font-size: 17px; line-height: 1; color: var(--ink);
+  background: var(--yellow); border: var(--line); box-shadow: 3px 3px 0 var(--ink); cursor: pointer;
+  transition: transform .12s, box-shadow .12s, opacity .2s;
+}
+.car-btn[hidden] { display: none; }
+.car-btn:not(:disabled):active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+.car-btn:disabled { opacity: .3; cursor: default; }
+@media (hover: hover) { .car-btn:not(:disabled):hover { background: var(--lilac); } }
+@media (prefers-reduced-motion: reduce) { .gallery { transition: none; } }
 .chat-card:nth-child(odd) { transform: rotate(-1.5deg); }
 .chat-card:nth-child(even) { transform: rotate(1.5deg); }
 .chat-screen {
@@ -454,7 +469,13 @@ a.credit:hover b { text-decoration: underline; }
   .marquee-track span { font-size: 18px; }
   .build-preview { max-width: 280px; }
   .steps { grid-template-columns: 1fr; }
-  .chat-card { width: 220px; }
+  /* 폰: 화살표를 카드 양옆 위에 겹쳐 폭을 아낀다 */
+  .carousel { position: relative; }
+  .car-view { padding: 8px 10px 18px; }
+  .gallery { gap: 24px; }
+  .car-btn { position: absolute; z-index: 2; top: calc(50% - 30px); width: 40px; height: 40px; font-size: 14px; }
+  .car-prev { left: -10px; }
+  .car-next { right: -10px; }
   .order { grid-template-columns: 1fr; padding: 22px 18px; }
   .closing { flex-direction: column; text-align: center; padding: 40px 20px; }
   .closing img { width: 140px; }

@@ -31,6 +31,14 @@
 <script src="https://kwakori.github.io/tokpi-artmug/artmug-parent.js?v=1"></script>
 ```
 
+## 포트폴리오(PREVIEW)에 새 작업을 넣을 때
+
+- 순서는 `index.html`의 `#gallery` 안 `figure.chat-card` 순서 그대로 보인다. **최신 작업을 맨 위에** 넣는다(맨 위 = 왼쪽 첫 칸). JS는 순서를 바꾸지 않는다.
+- 크레딧(이름·트위터)은 `config.js`의 `credits`에 `data-bg` 이름으로, 배경은 `style.css`의 `.chat-card[data-bg="…"] .chat-screen`에 넣는다.
+- 한 번에 최대 3장, ◀ ▶로 3장씩 넘긴다. 마지막 페이지는 3장을 채운다(7장이면 1-3 → 4-6 → 5-7). 3장 이하면 화살표가 숨는다.
+- 폰처럼 좁아서 카드가 140px보다 작아질 때는 2장(더 좁으면 1장)씩 같은 규칙으로 넘긴다. 숫자는 `app.js`의 `PER`·`MIN_W`.
+- 지금 페이지에 보이는 카드의 영상만 재생하고 나머지는 멈춘다.
+
 ## 가격을 정하면
 
 `config.js`의 `price`·`omakase`·옵션 `value`를 채우고, 오마카세를 보이려면 `showOmakase: true`로 바꾼다.

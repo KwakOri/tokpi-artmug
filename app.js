@@ -102,23 +102,79 @@
     fc.appendChild(cap);
     card.appendChild(fc);
   });
-  /* 카드가 많아 영상은 화면에 보일 때만 받아 재생하고, 벗어나면 멈춘다(preload none + poster). */
-  var playCard = function (v, on) {
-    if (on) { v.muted = true; var r = v.play(); if (r && r.catch) r.catch(function () {}); } else if (!v.paused) v.pause();
-  };
-  var cardVideos = $$('.chat-card video', gallery);
-  if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (list) {
-      list.forEach(function (e) { playCard(e.target, e.isIntersecting); });
-    }, { threshold: 0.25 });
-    cardVideos.forEach(function (v) { io.observe(v); });
-  } else cardVideos.forEach(function (v) { playCard(v, true); });
-  function fitPreviews() {
-    gallery.classList.toggle('is-scroll', gallery.scrollWidth > gallery.clientWidth + 1);
-  }
-  if ('ResizeObserver' in window) new ResizeObserver(fitPreviews).observe(gallery);
-  window.addEventListener('resize', fitPreviews);
-  fitPreviews();
+  (function () { /* 아래 render·start 등과 이름이 겹치지 않게 감싼다 */
+    /* 넘기기: 한 번에 최대 PER장. 마지막 페이지도 꽉 채운다(7장이면 1-3 → 4-6 → 5-7).
+       카드 순서는 HTML 그대로(최신이 맨 위=왼쪽). 폰처럼 좁으면 카드가 MIN_W보다 작아지지 않게 장수를 줄인다. */
+    var PER = 3, MIN_W = 140, MAX_W = 250;
+    var carousel = $('#carousel');
+    var view = $('.car-view', carousel);
+    var prevBtn = $('.car-prev', carousel), nextBtn = $('.car-next', carousel);
+    var cards = $$('.chat-card', gallery);
+    var N = cards.length, per = PER, start = 0, step = 0;
+    /* 영상은 지금 페이지에 있고 화면(세로)에도 보일 때만 받아 재생한다(preload none + poster). */
+    var playCard = function (v, on) {
+      if (on) { if (v.paused) { v.muted = true; var r = v.play(); if (r && r.catch) r.catch(function () {}); } } else if (!v.paused) v.pause();
+    };
+    var onScreen = true;
+    function syncVideos() {
+      cards.forEach(function (card, i) {
+        var v = $('video', card);
+        if (v) playCard(v, onScreen && i >= start && i < start + per);
+      });
+    }
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (list) {
+        onScreen = list[list.length - 1].isIntersecting; syncVideos();
+      }, { threshold: 0.2 }).observe(view);
+    }
+    function render() {
+      gallery.style.transform = start ? 'translateX(' + (-start * step) + 'px)' : '';
+      var paged = N > per;
+      prevBtn.hidden = nextBtn.hidden = !paged;
+      carousel.classList.toggle('is-paged', paged);
+      prevBtn.disabled = start <= 0;
+      nextBtn.disabled = start >= N - per;
+      cards.forEach(function (card, i) {
+        var shown = i >= start && i < start + per;
+        card.setAttribute('aria-hidden', shown ? 'false' : 'true');
+        var a = $('a', card); if (a) a.tabIndex = shown ? 0 : -1;
+      });
+      syncVideos();
+    }
+    function fitPreviews() {
+      var cs = getComputedStyle(gallery);
+      var gap = parseFloat(cs.columnGap || cs.gap) || 0;
+      var vs = getComputedStyle(view);
+      var room = view.clientWidth - parseFloat(vs.paddingLeft) - parseFloat(vs.paddingRight);
+      per = Math.max(1, Math.min(PER, Math.floor((room + gap) / (MIN_W + gap))));
+      var w = Math.min(MAX_W, (room - gap * (per - 1)) / per);
+      carousel.style.setProperty('--cw', w + 'px');
+      step = w + gap;
+      start = Math.max(0, Math.min(start, N - per));
+      gallery.style.transition = 'none'; /* 크기 바뀔 때는 미끄러지지 않게 */
+      render();
+      void gallery.offsetWidth;
+      gallery.style.transition = '';
+    }
+    function go(dir) {
+      start = dir > 0 ? Math.min(start + per, N - per) : Math.max(start - per, 0);
+      render();
+    }
+    prevBtn.addEventListener('click', function () { go(-1); });
+    nextBtn.addEventListener('click', function () { go(1); });
+    /* 폰: 옆으로 쓸어서 넘기기(세로 스크롤은 그대로) */
+    var tx = null, ty = 0;
+    view.addEventListener('touchstart', function (e) { tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, { passive: true });
+    view.addEventListener('touchend', function (e) {
+      if (tx == null || N <= per) return;
+      var dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;
+      tx = null;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.5) go(dx < 0 ? 1 : -1);
+    }, { passive: true });
+    if ('ResizeObserver' in window) new ResizeObserver(fitPreviews).observe(view);
+    window.addEventListener('resize', fitPreviews);
+    fitPreviews();
+  })();
 
   /* ---------- 구성·가격: 기본 구성 + 옵션, 미리보기 ---------- */
   var won = function (n) { return n.toLocaleString('ko-KR') + '원'; };
