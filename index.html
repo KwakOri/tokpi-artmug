@@ -8,14 +8,14 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/fonts-archive/Paperlogy/Paperlogy.css">
-<link rel="stylesheet" href="style.css?v=33">
+<link rel="stylesheet" href="style.css?v=41">
 </head>
 <body>
 <div class="page" id="top">
 
   <nav class="nav" id="nav" aria-label="페이지 메뉴">
     <div class="nav-inner">
-      <a class="brand" href="#top" data-go="top"><span>Tokpi</span></a>
+      <a class="brand" href="#top" data-go="top"><img src="assets/tokpi-symbol.svg" alt="" width="29" height="30"><span>Tokpi</span></a>
       <div class="nav-links">
         <a href="#preview" data-go="preview">미리보기</a>
         <a href="#slot" data-go="slot" hidden data-slot-link>슬롯</a>
@@ -56,18 +56,40 @@
 
   <section class="sec" id="preview">
     <div class="sec-head">
-      <span class="kicker">PREVIEW</span>
+      <span class="kicker kicker-orange">PREVIEW</span>
     </div>
-    <div class="gallery" id="gallery">
-      <figure class="chat-card" data-bg="witch">
-        <div class="chat-screen"><video autoplay muted loop playsinline preload="auto" poster="assets/video/witch.jpg?v=6" aria-label="마녀 채팅창 미리보기"><source src="assets/video/witch.webm?v=6" type="video/webm"><source src="assets/video/witch.mp4?v=6" type="video/mp4"></video></div>
-      </figure>
-      <figure class="chat-card" data-bg="ghost">
-        <div class="chat-screen"><video autoplay muted loop playsinline preload="auto" poster="assets/video/ghost.jpg?v=6" aria-label="유령 채팅창 미리보기"><source src="assets/video/ghost.webm?v=6" type="video/webm"><source src="assets/video/ghost.mp4?v=6" type="video/mp4"></video></div>
-      </figure>
-      <figure class="chat-card" data-bg="miruru">
-        <div class="chat-screen"><video autoplay muted loop playsinline preload="auto" poster="assets/video/miruru.jpg?v=8" aria-label="미루루 채팅창 미리보기"><source src="assets/video/miruru.webm?v=8" type="video/webm"><source src="assets/video/miruru.mp4?v=8" type="video/mp4"></video></div>
-      </figure>
+    <!-- 최신 작업이 맨 위(=왼쪽). 새 작업은 이 목록 맨 위에 넣는다. -->
+    <div class="carousel" id="carousel">
+      <button type="button" class="car-btn car-prev" aria-label="이전 작업" hidden>&#9664;</button>
+      <div class="car-view">
+        <div class="gallery" id="gallery">
+          <figure class="chat-card" data-bg="tsukinekibi">
+            <div class="chat-screen"><video muted loop playsinline preload="none" poster="assets/video/tsukinekibi.jpg?v=5" aria-label="츠키네키비 채팅창 미리보기"><source src="assets/video/tsukinekibi.mp4?v=5" type="video/mp4"></video></div>
+          </figure>
+          <figure class="chat-card" data-bg="godo">
+            <div class="chat-screen"><video muted loop playsinline preload="none" poster="assets/video/godo.jpg?v=6" aria-label="고도 채팅창 미리보기"><source src="assets/video/godo.mp4?v=6" type="video/mp4"></video></div>
+          </figure>
+          <figure class="chat-card" data-bg="t0day">
+            <div class="chat-screen"><video muted loop playsinline preload="none" poster="assets/video/t0day.jpg?v=5" aria-label="t0day 채팅창 미리보기"><source src="assets/video/t0day.mp4?v=5" type="video/mp4"></video></div>
+          </figure>
+          <figure class="chat-card" data-bg="lilith">
+            <div class="chat-screen"><video muted loop playsinline preload="none" poster="assets/video/lilith.jpg?v=7" aria-label="리리스 채팅창 미리보기"><source src="assets/video/lilith.mp4?v=7" type="video/mp4"></video></div>
+          </figure>
+          <figure class="chat-card" data-bg="myuchalin">
+            <div class="chat-screen"><video muted loop playsinline preload="none" poster="assets/video/myuchalin.jpg?v=8" aria-label="뮤차린 채팅창 미리보기"><source src="assets/video/myuchalin.mp4?v=8" type="video/mp4"></video></div>
+          </figure>
+          <figure class="chat-card" data-bg="miruru">
+            <div class="chat-screen"><video muted loop playsinline preload="none" poster="assets/video/miruru.jpg?v=8" aria-label="미루루 채팅창 미리보기"><source src="assets/video/miruru.mp4?v=8" type="video/mp4"><source src="assets/video/miruru.webm?v=8" type="video/webm"></video></div>
+          </figure>
+          <figure class="chat-card" data-bg="ghost">
+            <div class="chat-screen"><video muted loop playsinline preload="none" poster="assets/video/ghost.jpg?v=6" aria-label="유령 채팅창 미리보기"><source src="assets/video/ghost.mp4?v=6" type="video/mp4"><source src="assets/video/ghost.webm?v=6" type="video/webm"></video></div>
+          </figure>
+          <figure class="chat-card" data-bg="witch">
+            <div class="chat-screen"><video muted loop playsinline preload="none" poster="assets/video/witch.jpg?v=6" aria-label="마녀 채팅창 미리보기"><source src="assets/video/witch.mp4?v=6" type="video/mp4"><source src="assets/video/witch.webm?v=6" type="video/webm"></video></div>
+          </figure>
+        </div>
+      </div>
+      <button type="button" class="car-btn car-next" aria-label="다음 작업" hidden>&#9654;</button>
     </div>
   </section>
 
@@ -120,7 +142,7 @@
 
   <section class="sec" id="process">
     <div class="sec-head">
-      <span class="kicker">PROCESS</span>
+      <span class="kicker kicker-orange">PROCESS</span>
       <h2>이렇게 진행돼요</h2>
     </div>
     <ol class="steps">
@@ -134,7 +156,7 @@
 
   <section class="sec" id="notice">
     <div class="sec-head">
-      <span class="kicker">NOTICE</span>
+      <span class="kicker kicker-orange">NOTICE</span>
       <h2>신청 전에 꼭 읽어 주세요</h2>
     </div>
     <div class="notice">
@@ -232,7 +254,7 @@
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="config.js?v=26"></script>
-<script src="app.js?v=35"></script>
+<script src="config.js?v=31"></script>
+<script src="app.js?v=39"></script>
 </body>
 </html>

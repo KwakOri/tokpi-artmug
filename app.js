@@ -102,12 +102,79 @@
     fc.appendChild(cap);
     card.appendChild(fc);
   });
-  function fitPreviews() {
-    gallery.classList.toggle('is-scroll', gallery.scrollWidth > gallery.clientWidth + 1);
-  }
-  if ('ResizeObserver' in window) new ResizeObserver(fitPreviews).observe(gallery);
-  window.addEventListener('resize', fitPreviews);
-  fitPreviews();
+  (function () { /* 아래 render·start 등과 이름이 겹치지 않게 감싼다 */
+    /* 넘기기: 한 번에 최대 PER장. 마지막 페이지도 꽉 채운다(7장이면 1-3 → 4-6 → 5-7).
+       카드 순서는 HTML 그대로(최신이 맨 위=왼쪽). 폰처럼 좁으면 카드가 MIN_W보다 작아지지 않게 장수를 줄인다. */
+    var PER = 3, MIN_W = 140, MAX_W = 250;
+    var carousel = $('#carousel');
+    var view = $('.car-view', carousel);
+    var prevBtn = $('.car-prev', carousel), nextBtn = $('.car-next', carousel);
+    var cards = $$('.chat-card', gallery);
+    var N = cards.length, per = PER, start = 0, step = 0;
+    /* 영상은 지금 페이지에 있고 화면(세로)에도 보일 때만 받아 재생한다(preload none + poster). */
+    var playCard = function (v, on) {
+      if (on) { if (v.paused) { v.muted = true; var r = v.play(); if (r && r.catch) r.catch(function () {}); } } else if (!v.paused) v.pause();
+    };
+    var onScreen = true;
+    function syncVideos() {
+      cards.forEach(function (card, i) {
+        var v = $('video', card);
+        if (v) playCard(v, onScreen && i >= start && i < start + per);
+      });
+    }
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (list) {
+        onScreen = list[list.length - 1].isIntersecting; syncVideos();
+      }, { threshold: 0.2 }).observe(view);
+    }
+    function render() {
+      gallery.style.transform = start ? 'translateX(' + (-start * step) + 'px)' : '';
+      var paged = N > per;
+      prevBtn.hidden = nextBtn.hidden = !paged;
+      carousel.classList.toggle('is-paged', paged);
+      prevBtn.disabled = start <= 0;
+      nextBtn.disabled = start >= N - per;
+      cards.forEach(function (card, i) {
+        var shown = i >= start && i < start + per;
+        card.setAttribute('aria-hidden', shown ? 'false' : 'true');
+        var a = $('a', card); if (a) a.tabIndex = shown ? 0 : -1;
+      });
+      syncVideos();
+    }
+    function fitPreviews() {
+      var cs = getComputedStyle(gallery);
+      var gap = parseFloat(cs.columnGap || cs.gap) || 0;
+      var vs = getComputedStyle(view);
+      var room = view.clientWidth - parseFloat(vs.paddingLeft) - parseFloat(vs.paddingRight);
+      per = Math.max(1, Math.min(PER, Math.floor((room + gap) / (MIN_W + gap))));
+      var w = Math.min(MAX_W, (room - gap * (per - 1)) / per);
+      carousel.style.setProperty('--cw', w + 'px');
+      step = w + gap;
+      start = Math.max(0, Math.min(start, N - per));
+      gallery.style.transition = 'none'; /* 크기 바뀔 때는 미끄러지지 않게 */
+      render();
+      void gallery.offsetWidth;
+      gallery.style.transition = '';
+    }
+    function go(dir) {
+      start = dir > 0 ? Math.min(start + per, N - per) : Math.max(start - per, 0);
+      render();
+    }
+    prevBtn.addEventListener('click', function () { go(-1); });
+    nextBtn.addEventListener('click', function () { go(1); });
+    /* 폰: 옆으로 쓸어서 넘기기(세로 스크롤은 그대로) */
+    var tx = null, ty = 0;
+    view.addEventListener('touchstart', function (e) { tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, { passive: true });
+    view.addEventListener('touchend', function (e) {
+      if (tx == null || N <= per) return;
+      var dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;
+      tx = null;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.5) go(dx < 0 ? 1 : -1);
+    }, { passive: true });
+    if ('ResizeObserver' in window) new ResizeObserver(fitPreviews).observe(view);
+    window.addEventListener('resize', fitPreviews);
+    fitPreviews();
+  })();
 
   /* ---------- 구성·가격: 기본 구성 + 옵션, 미리보기 ---------- */
   var won = function (n) { return n.toLocaleString('ko-KR') + '원'; };
@@ -161,7 +228,15 @@
     if (o.pair) {
       /* 묶음 칸 안의 버튼: 누르면 켜지고 다시 누르면 꺼진다 */
       l.className = 'seg-opt';
-      l.innerHTML = '<input type="checkbox" value="' + o.id + '"><b>' + (o.short || o.label) + '</b><em class="opt-price">' + optPrice(o) + '</em>';
+      l.innerHTML = '<input type="checkbox" value="' + o.id + '"><b>' + (o.short || o.label) +
+        (o.info ? '<span class="info-i" tabindex="0" role="button" aria-label="' + o.label + ' 안내" aria-describedby="info-' + o.id + '">!</span>' : '') +
+        '</b><em class="opt-price">' + optPrice(o) + '</em>';
+      /* 아이콘을 눌러도(탭) 버튼이 켜지지 않게: 열기는 CSS(:hover·:focus)가 하고, 열린 채 다시 탭하면 닫는다 */
+      if (o.info) (function (ic) {
+        var was = false;
+        ic.addEventListener('pointerdown', function () { was = document.activeElement === ic; });
+        ic.addEventListener('click', function (e) { e.preventDefault(); if (was) ic.blur(); });
+      })($('.info-i', l));
     } else {
       l.className = 'opt';
       l.innerHTML = '<span class="opt-text"><b>' + o.label + '</b>' + (o.note ? '<small>' + o.note + '</small>' : '') + '</span>' +
@@ -194,6 +269,25 @@
         $(o.preview || o.design ? '#visualOpts' : '#extraOpts').appendChild(pairs[o.pair]);
       }
       $('.seg', pairs[o.pair]).appendChild(g);
+      if (o.info) {
+        var it = document.createElement('div');
+        it.className = 'info-tip';
+        it.id = 'info-' + o.id;
+        it.setAttribute('role', 'tooltip');
+        var T = o.infoTimeline, tl = '';
+        if (T) {
+          /* 눈금표: 줄 하나, 눈금 아래 이름, 강조 구간 위에 기간. 양 끝 이름은 안쪽으로 붙여 칸 밖으로 안 나가게 */
+          tl = '<div class="tl" aria-hidden="true"><span class="tl-line"></span>' +
+            (T.span ? '<span class="tl-span" style="left:' + T.span.from + '%;right:' + (100 - T.span.to) + '%"><b>' + T.span.label + '</b></span>' : '') +
+            T.ticks.map(function (k, n) {
+              var edge = n === 0 ? ' is-first' : n === T.ticks.length - 1 ? ' is-last' : '';
+              return '<span class="tl-tick' + edge + (k.soft ? ' is-soft' : '') + '" style="left:' + k.at + '%"><i>' + k.label + '</i></span>';
+            }).join('') + '</div>';
+        }
+        it.innerHTML = tl + '<p class="info-text"></p>';
+        $('.info-text', it).textContent = o.info;
+        pairs[o.pair].appendChild(it);
+      }
     } else {
       $(o.preview || o.design ? '#visualOpts' : '#extraOpts').appendChild(g);
     }
@@ -282,6 +376,11 @@
   }
   pop.addEventListener('click', function (e) { if (e.target === pop || e.target.closest('.tip-pop-close')) closePop(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closePop(); });
+  /* 아이폰 사파리는 빈 곳을 탭해도 포커스가 남으니, 「!」 밖을 누르면 안내를 닫는다 */
+  document.addEventListener('pointerdown', function (e) {
+    var a = document.activeElement;
+    if (a && a.classList && a.classList.contains('info-i') && e.target !== a) a.blur();
+  });
 
   var hoverable = window.matchMedia('(hover: hover) and (pointer: fine)');
   C.options.forEach(function (o) {
