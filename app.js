@@ -102,6 +102,17 @@
     fc.appendChild(cap);
     card.appendChild(fc);
   });
+  /* 카드가 많아 영상은 화면에 보일 때만 받아 재생하고, 벗어나면 멈춘다(preload none + poster). */
+  var playCard = function (v, on) {
+    if (on) { v.muted = true; var r = v.play(); if (r && r.catch) r.catch(function () {}); } else if (!v.paused) v.pause();
+  };
+  var cardVideos = $$('.chat-card video', gallery);
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (list) {
+      list.forEach(function (e) { playCard(e.target, e.isIntersecting); });
+    }, { threshold: 0.25 });
+    cardVideos.forEach(function (v) { io.observe(v); });
+  } else cardVideos.forEach(function (v) { playCard(v, true); });
   function fitPreviews() {
     gallery.classList.toggle('is-scroll', gallery.scrollWidth > gallery.clientWidth + 1);
   }

@@ -57,6 +57,11 @@ window.TOKPI_CONFIG = {
     witch: { name: '할로윈 이벤트', x: null, avatar: null },
     ghost: { name: '할로윈 이벤트', x: null, avatar: null },
     miruru: { name: '시로우미 미루루', x: null, avatar: null },
+    myuchalin: { name: '미정', x: null, avatar: null }, // 뮤차린: 이름·트위터는 주인이 나중에 넣음
+    lilith: { name: '미정', x: null, avatar: null }, // 리리스: 이름·트위터는 주인이 나중에 넣음
+    t0day: { name: '미정', x: null, avatar: null }, // t0day: 이름·트위터는 주인이 나중에 넣음
+    godo: { name: '미정', x: null, avatar: null }, // 고도: 이름·트위터는 주인이 나중에 넣음
+    tsukinekibi: { name: '미정', x: null, avatar: null }, // 츠키네키비: 이름·트위터는 주인이 나중에 넣음
   },
   /*
    * 슬롯: 구글 시트 「공개」 탭을 웹에 CSV로 게시한 주소(파일 > 공유 > 웹에 게시 > 공개 탭 · CSV).
