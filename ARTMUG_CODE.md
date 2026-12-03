@@ -41,7 +41,7 @@
 
 ## 섹션 이름 알약(kicker) 색
 
-- PREVIEW·PROCESS·NOTICE는 오렌지, BUILD·SLOT·ORDER FORM은 보라(기본). 새 섹션을 오렌지로 하려면 `<span class="kicker kicker-orange">`처럼 `kicker-orange` 클래스를 붙인다(`style.css`의 `.kicker-orange`).
+- PREVIEW·PROCESS·NOTICE는 어두운 오렌지(`--orange-deep` #e8650a), BUILD·SLOT·ORDER FORM은 보라(기본). 새 섹션을 오렌지로 하려면 `<span class="kicker kicker-orange">`처럼 `kicker-orange` 클래스를 붙인다(`style.css`의 `.kicker-orange`).
 
 ## 가격을 정하면
 

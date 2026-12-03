@@ -10,6 +10,7 @@
   --dusk: #3a2a75;
   --yellow: #ffd23f;
   --orange: #ff7a1a;
+  --orange-deep: #e8650a; /* 흰 알약 위 글자용(대비 3.3:1) */
   --apricot: #ffb547;
   --muted: #3d3456;
   --on-night: #d9ccff;
@@ -161,7 +162,7 @@ p { margin: 0; }
 }
 .sec-night .kicker { color: var(--ink); background: var(--yellow); }
 /* 섹션 이름 알약 오렌지: PREVIEW·PROCESS·NOTICE (BUILD·SLOT·ORDER FORM은 보라 그대로) */
-.kicker-orange { color: var(--orange); }
+.kicker-orange { color: var(--orange-deep); }
 .sec-head h2 { font-family: var(--display); font-weight: 400; font-size: 40px; }
 .sec-head p { margin-top: 12px; color: var(--muted); font-size: 17px; }
 .sec-night .sec-head p { color: var(--on-night); }
