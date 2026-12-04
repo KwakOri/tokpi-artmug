@@ -205,6 +205,7 @@ p { margin: 0; }
 .chat-card[data-bg="t0day"] .chat-screen { background-image: url(assets/backdrop-t0day.jpg?v=3); }
 .chat-card[data-bg="godo"] .chat-screen { background-image: url(assets/backdrop-godo.jpg?v=3); }
 .chat-card[data-bg="tsukinekibi"] .chat-screen { background-image: url(assets/backdrop-tsukinekibi.jpg?v=3); }
+.chat-card[data-bg="caelavane"] .chat-screen { background-image: url(assets/backdrop-caelavane.jpg?v=1); }
 .chat-screen video { object-fit: contain; }
 .chat-screen video { display: block; width: 100%; height: 100%; object-fit: cover; }
 .chat-card figcaption { margin-top: 14px; min-height: 34px; display: flex; justify-content: center; }
