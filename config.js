@@ -66,6 +66,7 @@ window.TOKPI_CONFIG = {
     t0day: { name: '비공개', x: null, avatar: null }, // t0day: 트위터는 주인이 나중에 넣음
     godo: { name: '마누님', x: null, avatar: null }, // 고도: 트위터는 주인이 나중에 넣음
     tsukinekibi: { name: '츠키네 키비님', x: null, avatar: null }, // 츠키네키비: 트위터는 주인이 나중에 넣음
+    caelavane: { name: '카엘라 베인님', x: null, avatar: null }, // 카엘라: 트위터는 주인이 나중에 넣음
   },
   /*
    * 슬롯: 구글 시트 「공개」 탭을 웹에 CSV로 게시한 주소(파일 > 공유 > 웹에 게시 > 공개 탭 · CSV).
