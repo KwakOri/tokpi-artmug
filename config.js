@@ -63,7 +63,7 @@ window.TOKPI_CONFIG = {
     miruru: { name: '시로우미 미루루님', x: null, avatar: null },
     myuchalin: { name: '슈엘 에버린님', x: null, avatar: null }, // 뮤차린: 트위터는 주인이 나중에 넣음
     lilith: { name: '베니 리리스님', x: null, avatar: null }, // 리리스: 트위터는 주인이 나중에 넣음
-    t0day: { name: '비공개', x: null, avatar: null }, // t0day: 트위터는 주인이 나중에 넣음
+    t0day: { name: '오늘이라네님', x: null, avatar: null }, // t0day: 트위터는 주인이 나중에 넣음
     godo: { name: '마누님', x: null, avatar: null }, // 고도: 트위터는 주인이 나중에 넣음
     tsukinekibi: { name: '츠키네 키비님', x: null, avatar: null }, // 츠키네키비: 트위터는 주인이 나중에 넣음
     caelavane: { name: '카엘라 베인님', x: null, avatar: null }, // 카엘라: 트위터는 주인이 나중에 넣음

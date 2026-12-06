@@ -162,7 +162,7 @@ p { margin: 0; }
   padding: 2px 14px; margin-bottom: 14px;
 }
 .sec-night .kicker { color: var(--ink); background: var(--yellow); }
-/* 섹션 이름 알약 오렌지: PREVIEW·PROCESS·NOTICE (BUILD·SLOT·ORDER FORM은 보라 그대로) */
+/* 섹션 이름 알약 오렌지: PORTFOLIO·PROCESS·NOTICE (BUILD·SLOT·ORDER FORM은 보라 그대로) */
 .kicker-orange { color: var(--orange-deep); }
 .sec-head h2 { font-family: var(--display); font-weight: 400; font-size: 40px; }
 .sec-head p { margin-top: 12px; color: var(--muted); font-size: 17px; }
