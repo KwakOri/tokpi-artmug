@@ -71,7 +71,7 @@ window.TOKPI_CONFIG = {
   /*
    * 슬롯: 구글 시트 「공개」 탭을 웹에 CSV로 게시한 주소(파일 > 공유 > 웹에 게시 > 공개 탭 · CSV).
    * 칸: 월(2026-11) | 전체 | 예약 | 상태(열림·마감·오픈 예정·휴식) | 안내. 틀은 sheets/slots-public.csv.
-   * csvUrl이 null이면 슬롯 칸을 숨긴다. 주소 뒤에 ?slots=demo를 붙이면 demo 값으로 미리 본다.
+   * csvUrl이 null이면 슬롯 칸을 숨긴다. 주소 뒤에 ?slots=demo(열린 달 있음)·?slots=full(다 마감)을 붙이면 시트 대신 demo 값으로 미리 본다.
    */
   slots: {
     csvUrl: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTRfOQZAUdLV_YBIPJfDo_mSihbFFUB9Y6ku3_BXrHWapuYBOV1KFnE-m7u4C6RfoCQcHszPV9UZftb/pub?gid=853614306&single=true&output=csv',
@@ -81,6 +81,12 @@ window.TOKPI_CONFIG = {
       ['2026-12', 5, 2, '열림', ''],
       ['2027-01', 5, 0, '오픈 예정', '12월 15일 오픈'],
     ],
+    /* ?slots=full: 열린 달 없음 */
+    demoFull: [
+      ['2026-12', 5, 5, '마감', ''],
+      ['2027-01', 5, 5, '마감', ''],
+      ['2027-02', 5, 0, '오픈 예정', '1월 15일 오픈'],
+    ],
   },
   /*
    * 빠른 마감(큐 #238·#239·#240): 일반 슬롯과 따로 세는 별도 칸. 달 구분 없이 상시 칸 하나(주문 툴에서 칸 수, 지금 2칸).
@@ -88,12 +94,16 @@ window.TOKPI_CONFIG = {
    * 주문 툴이 시트 「빠른 마감」 탭을 1분마다 맞춘다. 한 줄: 전체 | 사용 중 | 남음 | 상태(받는 중·마감).
    * csvUrl: 그 탭을 웹에 CSV로 게시한 주소(「공개」와 같은 게시 주소, gid만 다름). 못 읽으면 칸을 숨긴다.
    * 추가 금액·기간은 위 options의 rush7·rush14(견적 계산기)를 따른다 — 여기서 따로 적지 않는다.
-   * ?fast=demo 를 붙이면 demo 값으로 미리 본다.
+   * ?fast=demo(1자리 남음)·?fast=full(다 참)을 붙이면 시트 대신 demo 값으로 미리 본다.
    */
   fast: {
     csvUrl: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTRfOQZAUdLV_YBIPJfDo_mSihbFFUB9Y6ku3_BXrHWapuYBOV1KFnE-m7u4C6RfoCQcHszPV9UZftb/pub?gid=12303355&single=true&output=csv',
     demo: [
       [2, 1, 1, '받는 중'],
+    ],
+    /* ?fast=full: 빠른 마감도 다 참 */
+    demoFull: [
+      [2, 2, 0, '마감'],
     ],
   },
 };

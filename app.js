@@ -581,14 +581,34 @@
 
   var SLOT_PILL = { open: function (s) { return s.left + '자리 남음'; }, full: function () { return '마감'; }, soon: function () { return '오픈 예정'; }, off: function () { return '쉬어요'; } };
 
-  /* 시트를 읽어 열린 달이 없을 때만 true. 못 읽으면 막지 않는다. */
+  /* 일반 슬롯과 빠른 마감을 둘 다 읽고(또는 한쪽이 실패하면 읽힌 쪽만으로) 판단한다(큐 #242).
+   * 일반 슬롯 시트를 못 읽으면 막지 않는다. 빠른 마감을 못 읽으면 일반 슬롯만으로 판단한다.
+   * slotFirst: undefined=아직, null=모름(못 읽음), false=열린 달 없음, 객체=처음 열린 달
+   * fastLeft: undefined=아직, null=모름(못 읽음·설정 없음), 숫자=빠른 마감 남은 칸 */
   var noSlot = false;
+  var slotFirst, fastLeft;
+
+  function decideSlot() {
+    if (slotFirst === undefined || fastLeft === undefined) return;
+    if (slotFirst === null) return;
+    var first = slotFirst, fastOpen = fastLeft > 0;
+    var badge = $('#slotBadge');
+    badge.textContent = first ? first.label.replace(/<\/?small>/g, '').replace('년', '년 ') + ' 슬롯 ' + first.left + '자리 남음' + (promo && first.month === promo.month ? ' · ' + promo.tag + ' ' + promo.percent + '% 할인 중' : '')
+      : fastOpen ? '빠른 마감 ' + fastLeft + '자리 남음' : '이번 슬롯은 마감됐어요';
+    badge.classList.toggle('is-full', !first && !fastOpen);
+    /* 일반·빠른 마감 둘 다 없으면 견적·신청 양식에 안내를 띄우고 양식 복사를 막는다 */
+    noSlot = !first && !fastOpen;
+    $$('[data-noslot]').forEach(function (el) { el.hidden = !noSlot; });
+    $('#copyBtn').disabled = noSlot;
+    badge.hidden = false;
+    sendHeight(true);
+  }
 
   function renderSlots(rows) {
     var now = new Date();
     var cur = now.getFullYear() + '-' + ('0' + (now.getMonth() + 1)).slice(-2);
     var list = rows.map(slotState).filter(function (s) { return /^\d{4}-\d{2}/.test(s.month) && s.month.slice(0, 7) >= cur; }).slice(0, C.slots.months || 3);
-    if (!list.length) return;
+    if (!list.length) { slotFirst = null; return; }
     $('#slotList').innerHTML = list.map(function (s) {
       var dots = '';
       for (var i = 0; i < s.total; i++) dots += '<i class="' + (i < s.booked ? 'is-booked' : '') + '"></i>';
@@ -603,27 +623,23 @@
     $('#slot').hidden = false;
     $$('[data-slot-link]').forEach(function (a) { a.hidden = false; });
     sections = $$('.nav-links a').map(function (a) { return document.getElementById(a.getAttribute('data-go')); });
-    var first = list.filter(function (s) { return s.kind === 'open'; })[0];
-    var badge = $('#slotBadge');
-    badge.textContent = first ? first.label.replace(/<\/?small>/g, '').replace('년', '년 ') + ' 슬롯 ' + first.left + '자리 남음' + (promo && first.month === promo.month ? ' · ' + promo.tag + ' ' + promo.percent + '% 할인 중' : '') : '이번 슬롯은 마감됐어요';
-    badge.classList.toggle('is-full', !first);
-    /* 열린 달이 없으면 견적·신청 양식에 안내를 띄우고 양식 복사를 막는다 */
-    noSlot = !first;
-    $$('[data-noslot]').forEach(function (el) { el.hidden = !noSlot; });
-    $('#copyBtn').disabled = noSlot;
-    badge.hidden = false;
+    slotFirst = list.filter(function (s) { return s.kind === 'open'; })[0] || false;
     sendHeight(true);
+    decideSlot();
   }
 
-  if (C.slots) {
-    if (C.slots.csvUrl) {
-      fetch(C.slots.csvUrl, { cache: 'no-store' })
-        .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
-        .then(function (t) { renderSlots(parseCsv(t).slice(1)); })
-        .catch(function () { /* 시트를 못 읽으면 슬롯 칸을 숨긴 채로 둔다 */ });
-    } else if (/[?&]slots=demo\b/.test(location.search)) {
-      renderSlots(C.slots.demo);
-    }
+  /* ?slots=demo / ?slots=full, ?fast=demo / ?fast=full 로 시트 대신 demo 값을 본다(full = 다 마감) */
+  var demoArg = function (k) { var m = new RegExp('[?&]' + k + '=(demo|full)\\b').exec(location.search); return m && m[1]; };
+
+  if (C.slots && demoArg('slots')) {
+    renderSlots(demoArg('slots') === 'full' ? C.slots.demoFull : C.slots.demo);
+  } else if (C.slots && C.slots.csvUrl) {
+    fetch(C.slots.csvUrl, { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
+      .then(function (t) { renderSlots(parseCsv(t).slice(1)); })
+      .catch(function () { slotFirst = null; /* 시트를 못 읽으면 슬롯 칸을 숨긴 채로 두고 막지 않는다 */ });
+  } else {
+    slotFirst = null;
   }
 
   /* ---------- 빠른 마감(큐 #238·#239·#240) ----------
@@ -633,7 +649,7 @@
    */
   function renderFast(rows) {
     var box = $('#fastSlot');
-    if (!box || !rows.length) return;
+    if (!box || !rows.length) { fastLeft = null; decideSlot(); return; }
     var r = rows[0];
     var total = Math.max(0, parseInt(r[0], 10) || 0);
     var used = Math.min(total, Math.max(0, parseInt(r[1], 10) || 0));
@@ -647,18 +663,21 @@
       '<div class="slot-dots" aria-label="빠른 마감 ' + total + '자리 중 ' + used + '자리 예약">' + dots + '</div>' +
       '<span class="slot-pill">' + SLOT_PILL[kind]({ left: left }) + '</span>';
     box.hidden = false;
+    fastLeft = kind === 'open' ? left : 0;
     sendHeight(true);
+    decideSlot();
   }
 
-  if (C.fast) {
-    if (/[?&]fast=demo\b/.test(location.search)) {
-      renderFast(C.fast.demo);
-    } else if (C.fast.csvUrl) {
-      fetch(C.fast.csvUrl, { cache: 'no-store' })
-        .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
-        .then(function (t) { renderFast(parseCsv(t).slice(1)); })
-        .catch(function () { /* 시트를 못 읽으면 빠른 마감 칸을 숨긴 채로 둔다 */ });
-    }
+  if (C.fast && demoArg('fast')) {
+    renderFast(demoArg('fast') === 'full' ? C.fast.demoFull : C.fast.demo);
+  } else if (C.fast && C.fast.csvUrl) {
+    fetch(C.fast.csvUrl, { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
+      .then(function (t) { renderFast(parseCsv(t).slice(1)); })
+      .catch(function () { fastLeft = null; decideSlot(); /* 시트를 못 읽으면 빠른 마감 칸을 숨기고 일반 슬롯만으로 판단 */ });
+  } else {
+    fastLeft = null;
+    decideSlot();
   }
 
   /* ---------- 신청 양식 복사 ---------- */
