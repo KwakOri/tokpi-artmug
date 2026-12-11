@@ -62,7 +62,8 @@
     H + '#rightInfo #profile .after>div{display:inline-flex!important;align-items:center;gap:5px;background:' + CREAM + '!important;border:2px solid ' + INK + '!important;border-radius:999px!important;padding:5px 12px 5px 6px!important;font-family:' + BODY + '!important;font-size:13px!important;font-weight:600!important;line-height:1.2!important;color:' + INK + '!important;white-space:nowrap;box-sizing:border-box!important;margin:0!important;float:none!important;clear:none!important;}',
     /* 패널티 칩은 글자로 시작: 왼쪽도 12px로 좌우 같게(큐 #266) */
     H + '#rightInfo #profile .after>div:not(.orange){padding-left:12px!important;}',
-    H + '#rightInfo #profile .after>div b{display:inline-block;min-width:22px;padding:2px 7px!important;border-radius:999px!important;background:' + YELLOW + '!important;border:1.5px solid ' + INK + '!important;color:' + INK + '!important;font-family:' + BODY + '!important;font-weight:800!important;font-size:13px!important;line-height:1.2!important;text-align:center;box-sizing:border-box!important;}',
+    H + '#rightInfo #profile .after>div b{display:block!important;min-width:22px;padding:5.5px 6px 5px!important;letter-spacing:0!important;text-box:trim-both cap alphabetic;border-radius:999px!important;background:' + YELLOW + '!important;border:1.5px solid ' + INK + '!important;color:' + INK + '!important;font-family:' + BODY + '!important;font-weight:800!important;font-size:13px!important;line-height:1!important;text-align:center;box-sizing:border-box!important;}',
+    '@supports not (text-box:trim-both cap alphabetic){' + H + '#rightInfo #profile .after>div b{padding-top:3px!important;padding-bottom:3px!important;}}',  /* text-box 모르는 옛 Safari: 줄 높이 13px 기준 위아래 3px(큐 #266) */
     H + '#rightInfo #profile .contact{background:' + CREAM + '!important;border:2px solid ' + INK + '!important;border-radius:14px!important;margin:14px 16px 18px!important;width:auto!important;padding:14px 12px!important;box-sizing:border-box!important;}',
     H + '#rightInfo #profile .contact .orange{color:' + ORANGE_DEEP + '!important;}',
     H + '#rightInfo #profile .contact a{color:' + INK + '!important;}',
@@ -191,7 +192,8 @@
     /* 진행 건수·패널티: PC와 같은 크림 칩 한 줄(큐 #265) */
     H + '#writerInfo #wrInfo_detail>ul.clear{display:inline-flex!important;align-items:center;gap:5px;background:' + CREAM + '!important;border:2px solid ' + INK + '!important;border-radius:999px!important;padding:5px 12px 5px 6px!important;font-family:' + BODY + '!important;font-size:13px!important;font-weight:600!important;line-height:1.2!important;color:' + INK + '!important;white-space:nowrap;box-sizing:border-box!important;margin:12px 6px 0 0!important;float:none!important;clear:none!important;vertical-align:middle;}',
     H + '#writerInfo #wrInfo_detail>ul.clear:not(.orange){padding-left:12px!important;}',
-    H + '#writerInfo #wrInfo_detail>ul.clear b{display:inline-block;min-width:22px;padding:2px 7px!important;border-radius:999px!important;background:' + YELLOW + '!important;border:1.5px solid ' + INK + '!important;color:' + INK + '!important;font-family:' + BODY + '!important;font-weight:800!important;font-size:13px!important;line-height:1.2!important;text-align:center;box-sizing:border-box!important;}',
+    H + '#writerInfo #wrInfo_detail>ul.clear b{display:block!important;min-width:22px;padding:5.5px 6px 5px!important;letter-spacing:0!important;text-box:trim-both cap alphabetic;border-radius:999px!important;background:' + YELLOW + '!important;border:1.5px solid ' + INK + '!important;color:' + INK + '!important;font-family:' + BODY + '!important;font-weight:800!important;font-size:13px!important;line-height:1!important;text-align:center;box-sizing:border-box!important;}',
+    '@supports not (text-box:trim-both cap alphabetic){' + H + '#writerInfo #wrInfo_detail>ul.clear b{padding-top:3px!important;padding-bottom:3px!important;}}',  /* text-box 모르는 옛 Safari: 줄 높이 13px 기준 위아래 3px(큐 #266) */
     H + '#writerInfo .cont_hidden{background:' + CREAM + '!important;border:2px solid ' + INK + '!important;border-radius:14px!important;padding:14px 16px!important;}',
     H + '#writerInfo .cont_hidden .orange{color:' + ORANGE_DEEP + '!important;}',
     /* 모바일 가격 보기·옵션 */
@@ -374,10 +376,42 @@
     }
   }
 
+  /* 프로필 칩 숫자 알약: 글자 잉크가 알약 가로 정중앙에 오게 좌우 padding 보정(「1」처럼 글리프 옆 여백이 달라 text-align만으로는 치우침)(큐 #266)
+     글자를 10배 크기로 canvas에 그려 잉크 좌우 끝을 픽셀로 찾음(엔진마다 measureText 잉크 값이 달라서) */
+  var PILL_PAD = 5.5;
+  function pillInkOffset(text, cs) {
+    var S = 10, size = parseFloat(cs.fontSize) * S;
+    var c = document.createElement('canvas'), ctx = c.getContext('2d');
+    if (!ctx || !size) return 0;
+    var font = cs.fontWeight + ' ' + size + 'px ' + cs.fontFamily;
+    ctx.font = font;
+    var w = Math.ceil(ctx.measureText(text).width), pad = Math.ceil(size / 2);
+    c.width = w + pad * 2; c.height = Math.ceil(size * 2);
+    ctx.font = font; ctx.textBaseline = 'middle'; ctx.fillStyle = '#000';
+    ctx.fillText(text, pad, c.height / 2);
+    var d = ctx.getImageData(0, 0, c.width, c.height).data, L = -1, R = -1;
+    for (var x = 0; x < c.width && L < 0; x++) for (var y = 0; y < c.height; y++) if (d[(y * c.width + x) * 4 + 3] > 96) { L = x; break; }
+    for (x = c.width - 1; x >= 0 && R < 0; x--) for (y = 0; y < c.height; y++) if (d[(y * c.width + x) * 4 + 3] > 96) { R = x + 1; break; }
+    if (L < 0) return 0;
+    var off = ((L - pad) + (R - pad) - w) / 2 / S;
+    return Math.max(-3, Math.min(3, off));
+  }
+  function centerPillDigits() {
+    var pills = document.querySelectorAll('#rightInfo #profile .after>div b,#writerInfo #wrInfo_detail>ul.clear b');
+    for (var i = 0; i < pills.length; i++) {
+      var b = pills[i], off = pillInkOffset(b.textContent.trim(), getComputedStyle(b));
+      b.style.setProperty('padding-left', (PILL_PAD - off).toFixed(2) + 'px', 'important');
+      b.style.setProperty('padding-right', (PILL_PAD + off).toFixed(2) + 'px', 'important');
+      /* 한 자리 숫자는 동그라미: 최소 폭 = 알약 높이 */
+      b.style.setProperty('min-width', b.getBoundingClientRect().height.toFixed(2) + 'px', 'important');
+    }
+  }
+
   function setup() {
     injectStyle();
     injectHostStyle();
     keepPriceTogether();
+    centerPillDigits();
     unlockDetail();
     sendViewport();
   }
@@ -385,4 +419,5 @@
   if (document.readyState !== 'loading') setup();
   else document.addEventListener('DOMContentLoaded', setup);
   [300, 1000, 2000].forEach(function (ms) { setTimeout(setup, ms); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(centerPillDigits);
 })();
