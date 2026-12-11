@@ -156,12 +156,12 @@
     H + '#paging2 .pn_page_none,' + H + '#paging3 .pn_page_none{color:' + DASH + '!important;font-size:20px!important;vertical-align:middle;}',
     H + '#paging2 .jum,' + H + '#paging3 .jum{padding:0!important;}',
     H + '#paging2>span[style],' + H + '#paging3>span[style]{color:' + MUTED + '!important;font-weight:700;vertical-align:middle;}',
-    /* 작가에게 문의하기 창(pLightBox 아래 붙는 창, 큐 #255): 크림 틀, 남색 테두리·둥근 위 모서리, 남색 머리 막대, 동그란 단추. 머리 높이 36px 유지(pLightBox.top 계산, 남색 31px + 흰 5px 띄움), 단추 26px 클릭 영역 유지 */
+    /* 작가에게 문의하기 창(pLightBox 아래 붙는 창, 큐 #255): 크림 틀, 남색 테두리·둥근 위 모서리, 남색 머리 막대, 동그란 단추. 머리 높이 36px 유지(pLightBox.top 계산, 남색 31px + 크림 5px 띄움), 단추 26px 클릭 영역 유지 */
     H + '#pLightLayer.inBright_wide{background:' + CREAM + '!important;border:3px solid ' + INK + '!important;border-bottom:0!important;border-radius:22px 22px 0 0!important;box-shadow:0 -6px 0 ' + LILAC + ',0 -2px 24px rgba(27,21,48,.25)!important;overflow:hidden!important;}',
     H + '#pDarkLayer.inDarkLayer{background-color:' + INK + '!important;}',
-    H + '#boxLayer #boxTitle.boxTop{height:36px!important;background:linear-gradient(' + INK + ' 0 31px,#fff 31px)!important;color:' + CREAM + '!important;line-height:31px!important;box-sizing:border-box!important;padding-right:4px!important;}',
+    H + '#boxLayer #boxTitle.boxTop{height:36px!important;background:linear-gradient(' + INK + ' 0 31px,' + CREAM + ' 31px)!important;color:' + CREAM + '!important;line-height:31px!important;box-sizing:border-box!important;padding-right:4px!important;}',
     H + '#boxLayer #boxTitle.boxTop:has(#pLightBoxDown)::before{content:"작가에게 문의하기";float:left;margin-left:20px;font-family:' + DISPLAY + ';font-size:16px;font-weight:400;letter-spacing:0;color:' + YELLOW + ';line-height:31px;}',
-    H + '#boxLayer .boxBody{background:#fff!important;}',
+    H + '#boxLayer .boxBody{background:' + CREAM + '!important;}',
     H + '#pLightBoxClose,' + H + '#pLightBoxTop,' + H + '#pLightBoxUp,' + H + '#pLightBoxDown{position:relative!important;width:26px!important;height:26px!important;margin:2px 8px 0 0!important;box-sizing:border-box!important;border:2px solid ' + CREAM + '!important;border-radius:999px!important;background:transparent none!important;transition:background .12s,border-color .12s;}',
     H + '#pLightBoxClose{background:' + ORANGE + ' none!important;border-color:' + ORANGE + '!important;}',
     H + '#pLightBoxTop:hover,' + H + '#pLightBoxUp:hover,' + H + '#pLightBoxDown:hover{background:' + YELLOW + ' none!important;border-color:' + YELLOW + '!important;}',
@@ -202,6 +202,64 @@
     /* 모바일 상세 옵션 */
     'html.tokpi-host section#goodsInfo{background:' + PAPER + '!important;border:3px solid ' + INK + '!important;border-radius:18px!important;box-shadow:4px 4px 0 ' + INK + '!important;margin:14px 18px 18px 14px!important;width:auto!important;box-sizing:border-box!important;}'
   ].join('');
+
+  /* 작가에게 문의하기 창 안쪽(php/qna_write.php, 같은 출처 iframe #pIframe, 큐 #255).
+   * iframe이 load될 때 안쪽 문서에 style만 넣는다. onclick 달린 요소는 숨기거나 덮지 않는다.
+   * 편집기(pEditor) 안쪽 iframe·도구 단추 그림은 건드리지 않고 바깥 테두리만 바꾼다. */
+  var Q = 'html.tokpi-qna ';
+  var QNA_CSS = [
+    Q + 'body{background:' + CREAM + '!important;}',
+    Q + '#qna_write{padding-top:10px!important;}',
+    Q + '#qna_write .left_div,' + Q + '#qna_write .manner,' + Q + '#explan_caution,' + Q + '#list_loading{font-family:' + BODY + '!important;color:' + INK + '!important;}',
+    Q + '#qna_write .noticeIcon_o a{color:' + INK + '!important;text-decoration:none!important;}',
+    Q + '#qna_write .noticeIcon_o a:hover{color:' + ORANGE_DEEP + '!important;text-decoration:underline!important;}',
+    Q + '#qna_write .orange,' + Q + '#explan_caution .orange{color:' + ORANGE_DEEP + '!important;}',
+    /* 파일 첨부: 그림 단추 대신 알약(클릭은 그대로 a의 add_item) */
+    Q + '#qna_write .file_btn a{display:inline-flex!important;align-items:center;height:30px;padding:0 16px;box-sizing:border-box;border:2px solid ' + INK + ';border-radius:999px;background:' + PAPER + ';color:' + INK + ';font-family:' + BODY + ';font-size:13px;font-weight:700;line-height:1;cursor:pointer;box-shadow:3px 3px 0 ' + INK + ';}',
+    Q + '#qna_write .file_btn a:hover{background:' + YELLOW + ';}',
+    Q + '#qna_write .file_btn a img{display:none!important;}',
+    Q + '#qna_write .file_btn a::before{content:"+ 파일 첨부";}',
+    Q + '#qna_write input[type="file"]{font-family:' + BODY + ';font-size:13px;color:' + INK + ';}',
+    Q + '#qna_write input[type="file"]::file-selector-button{height:26px;margin-right:8px;padding:0 12px;border:2px solid ' + INK + ';border-radius:999px;background:' + INK + ';color:' + YELLOW + ';font-family:' + BODY + ';font-size:12px;font-weight:700;cursor:pointer;}',
+    Q + '#qna_write .manner{font-weight:700;}',
+    Q + '#qna_write .manner input[type="checkbox"]{accent-color:' + INK + ';width:16px;height:16px;vertical-align:-3px;}',
+    Q + '#qna_write .manner select{border:2px solid ' + INK + '!important;border-radius:8px;background:' + PAPER + ';color:' + INK + ';font-family:' + BODY + ';}',
+    /* 편집기 바깥 테두리 */
+    Q + '#content_div{border:2px solid ' + INK + '!important;border-radius:14px 14px 0 0;background:#fff;box-sizing:border-box;}',
+    Q + '#content_divTool{border-radius:12px 12px 0 0;border-bottom:2px dashed ' + DASH + '!important;}',
+    Q + '#content_heightChange{border-color:' + INK + '!important;border-width:0 2px 2px!important;border-style:solid!important;border-radius:0 0 14px 14px;background-color:' + LILAC_BG + '!important;box-sizing:border-box;height:12px!important;}',
+    /* 보내기·취소: 알약 */
+    Q + '#qna_write .left_right_ul .sBtn1,' + Q + '#qna_write .left_right_ul .sBtn3{width:140px!important;height:42px!important;line-height:36px!important;box-sizing:border-box!important;border:3px solid ' + INK + '!important;border-radius:999px!important;font-family:' + BODY + '!important;font-size:15px!important;font-weight:800!important;transition:transform .12s;}',
+    Q + '#qna_write .left_right_ul .sBtn1{background:' + INK + '!important;color:' + YELLOW + '!important;box-shadow:4px 4px 0 ' + ORANGE + '!important;}',
+    Q + '#qna_write .left_right_ul .sBtn3{background:' + PAPER + '!important;color:' + INK + '!important;box-shadow:4px 4px 0 ' + INK + '!important;}',
+    Q + '#qna_write .left_right_ul .sBtn1:hover,' + Q + '#qna_write .left_right_ul .sBtn3:hover{transform:translate(-2px,-2px);}',
+    Q + '#list_loading{border:3px solid ' + INK + '!important;border-radius:18px!important;background:' + PAPER + '!important;box-shadow:5px 5px 0 ' + INK + ';}'
+  ].join('');
+
+  function styleQnaFrame(frame) {
+    try {
+      var d = frame.contentDocument;
+      if (!d || !d.getElementById('qna_write')) return;
+      d.documentElement.classList.add('tokpi-qna');
+      if (d.getElementById('tokpi-qna-style')) return;
+      var head = d.head || d.documentElement;
+      HOST_FONTS.forEach(function (href) {
+        var link = d.createElement('link');
+        link.rel = 'stylesheet';
+        link.href = href;
+        head.appendChild(link);
+      });
+      var style = d.createElement('style');
+      style.id = 'tokpi-qna-style';
+      style.textContent = QNA_CSS;
+      head.appendChild(style);
+    } catch (e) {}
+  }
+
+  document.addEventListener('load', function (e) {
+    var t = e.target;
+    if (t && t.id === 'pIframe') styleQnaFrame(t);
+  }, true);
 
   function injectHostStyle() {
     var root = document.documentElement;
