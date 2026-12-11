@@ -581,25 +581,22 @@
 
   var SLOT_PILL = { open: function (s) { return s.left + '자리 남음'; }, full: function () { return '마감'; }, soon: function () { return '오픈 예정'; }, off: function () { return '쉬어요'; } };
 
-  /* 일반 슬롯과 빠른 마감을 둘 다 읽고(또는 한쪽이 실패하면 읽힌 쪽만으로) 판단한다(큐 #242).
-   * 일반 슬롯 시트를 못 읽으면 막지 않는다. 빠른 마감을 못 읽으면 일반 슬롯만으로 판단한다.
+  /* 배지는 일반 슬롯만 본다(큐 #247). 빠른 마감 자리 수는 글로 따로 보이지 않는다.
+   * 「현재 예약 가능한 슬롯이 없어요」 안내는 일반·빠른 마감 둘 다 없을 때만 띄운다(#242 그대로).
+   * 양식 복사는 슬롯과 상관없이 항상 된다(큐 #247).
    * slotFirst: undefined=아직, null=모름(못 읽음), false=열린 달 없음, 객체=처음 열린 달
-   * fastLeft: undefined=아직, null=모름(못 읽음·설정 없음), 숫자=빠른 마감 남은 칸 */
-  var noSlot = false;
-  var slotFirst, fastLeft;
+   * fastOpen: 빠른 마감 칸이 받는 중이면 true(못 읽으면 false) */
+  var slotFirst, fastOpen = false;
 
   function decideSlot() {
-    if (slotFirst === undefined || fastLeft === undefined) return;
-    if (slotFirst === null) return;
-    var first = slotFirst, fastOpen = fastLeft > 0;
+    if (!slotFirst && slotFirst !== false) return;
+    var first = slotFirst;
     var badge = $('#slotBadge');
     badge.textContent = first ? first.label.replace(/<\/?small>/g, '').replace('년', '년 ') + ' 슬롯 ' + first.left + '자리 남음' + (promo && first.month === promo.month ? ' · ' + promo.tag + ' ' + promo.percent + '% 할인 중' : '')
-      : fastOpen ? '빠른 마감 ' + fastLeft + '자리 남음' : '이번 슬롯은 마감됐어요';
-    badge.classList.toggle('is-full', !first && !fastOpen);
-    /* 일반·빠른 마감 둘 다 없으면 견적·신청 양식에 안내를 띄우고 양식 복사를 막는다 */
-    noSlot = !first && !fastOpen;
-    $$('[data-noslot]').forEach(function (el) { el.hidden = !noSlot; });
-    $('#copyBtn').disabled = noSlot;
+      : '이번 슬롯은 마감됐어요';
+    badge.classList.toggle('is-full', !first);
+    /* 일반·빠른 마감 둘 다 없으면 견적·신청 양식에 안내만 띄운다(복사는 막지 않음) */
+    $$('[data-noslot]').forEach(function (el) { el.hidden = !!first || fastOpen; });
     badge.hidden = false;
     sendHeight(true);
   }
@@ -644,12 +641,12 @@
 
   /* ---------- 빠른 마감(큐 #238·#239·#240) ----------
    * 일반 슬롯과 따로 세는 별도 칸. 달 구분 없이 상시 칸 하나(예: 2칸)를 함께 쓴다.
-   * 보이는 것은 일반 슬롯과 같다(#241): 점 + 「n자리 남음」, 다 차면 「마감」 + SOLD OUT. 숫자 n/2는 안 쓴다.
+   * 점만 보이고 자리 수 문구는 없다(#247). 다 차면 「마감」 + SOLD OUT.
    * 시트 「빠른 마감」 탭 한 줄: 전체 | 사용 중 | 남음 | 상태(받는 중·마감). 빠른 마감 주문이 납품·완료되면 칸이 빈다.
    */
   function renderFast(rows) {
     var box = $('#fastSlot');
-    if (!box || !rows.length) { fastLeft = null; decideSlot(); return; }
+    if (!box || !rows.length) return;
     var r = rows[0];
     var total = Math.max(0, parseInt(r[0], 10) || 0);
     var used = Math.min(total, Math.max(0, parseInt(r[1], 10) || 0));
@@ -661,9 +658,9 @@
     box.className = 'slot slot-fast is-' + kind;
     box.innerHTML = '<h3 class="fast-title">빠른 마감</h3>' +
       '<div class="slot-dots" aria-label="빠른 마감 ' + total + '자리 중 ' + used + '자리 예약">' + dots + '</div>' +
-      '<span class="slot-pill">' + SLOT_PILL[kind]({ left: left }) + '</span>';
+      (kind === 'full' ? '<span class="slot-pill">' + SLOT_PILL.full() + '</span>' : '');
     box.hidden = false;
-    fastLeft = kind === 'open' ? left : 0;
+    fastOpen = kind === 'open';
     sendHeight(true);
     decideSlot();
   }
@@ -674,10 +671,7 @@
     fetch(C.fast.csvUrl, { cache: 'no-store' })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
       .then(function (t) { renderFast(parseCsv(t).slice(1)); })
-      .catch(function () { fastLeft = null; decideSlot(); /* 시트를 못 읽으면 빠른 마감 칸을 숨기고 일반 슬롯만으로 판단 */ });
-  } else {
-    fastLeft = null;
-    decideSlot();
+      .catch(function () { /* 시트를 못 읽으면 빠른 마감 칸을 숨긴다 */ });
   }
 
   /* ---------- 신청 양식 복사 ---------- */
@@ -731,7 +725,6 @@
   }
 
   $('#copyBtn').addEventListener('click', function () {
-    if (noSlot) return;
     var text = buildText();
     var done = function () { toast('복사됐어요! 아트머그 문의에 붙여 넣어 주세요'); };
     var fail = function () {
