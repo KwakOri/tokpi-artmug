@@ -33,6 +33,97 @@
     (document.head || document.documentElement).appendChild(style);
   }
 
+  /* 우측 작가 프로필·상세 옵션·가격 옵션·문의/주문 버튼을 상세페이지 톤으로(큐 #243).
+   * 아트머그 기본 요소를 덮어쓴다. html에 tokpi-host 클래스를 붙여 그 아래만 바꾼다.
+   * PC: #rightInfo 안 #profile·#goodsInfo·#goodsOrder. 모바일(/m/): #writerInfo·#select_option·#goodsInfo.
+   * 아트머그 편집기가 백슬래시를 지우므로 이 파일에도 백슬래시를 쓰지 않는다. */
+  var HOST_FONTS = [
+    'https://fonts.googleapis.com/css2?family=Bagel+Fat+One&display=swap',
+    'https://cdn.jsdelivr.net/gh/fonts-archive/Paperlogy/Paperlogy.css'
+  ];
+  var INK = '#1b1530', PAPER = '#fffdf6', CREAM = '#fff7e8', YELLOW = '#ffd23f', LILAC = '#c7b3f7', LILAC_BG = '#e8defa', ORANGE = '#ff7a1a', ORANGE_DEEP = '#e8650a', MUTED = '#3d3456', DASH = '#d8ccf2';
+  var DISPLAY = "'Bagel Fat One','Paperlogy',sans-serif";
+  var BODY = "'Paperlogy','Apple SD Gothic Neo','Malgun Gothic',sans-serif";
+  var H = 'html.tokpi-host ';
+  var HOST_CSS = [
+    /* 공통: 카드 */
+    H + '#rightInfo #profile,' + H + '#rightInfo #goodsInfo,' + H + '#rightInfo #goodsOrder{background:' + PAPER + '!important;border:3px solid ' + INK + '!important;border-radius:18px!important;box-shadow:5px 5px 0 ' + INK + '!important;width:auto!important;margin:0 5px 18px 0!important;font-family:' + BODY + '!important;color:' + INK + '!important;box-sizing:border-box!important;}',
+    H + '#rightInfo #goodsInfo,' + H + '#rightInfo #goodsOrder{overflow:visible!important;}',
+    /* 카드 안쪽 흰 사각 바탕이 둥근 모서리 밖으로 비치지 않게 */
+    H + '#rightInfo #goodsInfo>ul,' + H + '#rightInfo #goodsOrder>ul{background:transparent!important;border:0!important;}',
+    /* 카드 제목 바: 진한 남색 + 노랑 글자 */
+    H + '#rightInfo #goodsInfo>.head,' + H + '#rightInfo #goodsOrder>.head{background:' + INK + '!important;color:' + YELLOW + '!important;font-family:' + DISPLAY + '!important;font-weight:400!important;font-size:19px!important;letter-spacing:.02em;border-radius:14px 14px 0 0!important;border:0!important;}',
+    /* PC 프로필 */
+    H + '#rightInfo #profile .round_face{border:3px solid ' + INK + '!important;border-radius:50%!important;box-shadow:4px 4px 0 ' + YELLOW + '!important;background-color:' + CREAM + '!important;box-sizing:border-box!important;}',
+    H + '#rightInfo #profile .nic_name,' + H + '#rightInfo #profile .nic_name a{font-family:' + DISPLAY + '!important;font-weight:400!important;font-size:22px!important;color:' + INK + '!important;}',
+    H + '#rightInfo #profile .brief{color:' + MUTED + '!important;font-family:' + BODY + '!important;}',
+    H + '#rightInfo #profile .after,' + H + '#rightInfo #profile .after b{color:' + INK + '!important;}',
+    H + '#rightInfo #profile .contact{background:' + CREAM + '!important;border:2px solid ' + INK + '!important;border-radius:14px!important;margin:14px 16px 18px!important;width:auto!important;padding:14px 12px!important;box-sizing:border-box!important;}',
+    H + '#rightInfo #profile .contact .orange{color:' + ORANGE_DEEP + '!important;}',
+    H + '#rightInfo #profile .contact a{color:' + INK + '!important;}',
+    /* 접수중 배지: 노랑 알약 */
+    H + '#receive_Y{display:inline-flex!important;align-items:center;justify-content:center;gap:6px;width:auto!important;height:auto!important;padding:3px 14px!important;background:' + YELLOW + '!important;color:' + INK + '!important;border:2px solid ' + INK + '!important;border-radius:999px!important;font-family:' + BODY + '!important;font-weight:700!important;font-size:13px!important;line-height:1.5!important;box-shadow:2px 2px 0 ' + INK + '!important;}',
+    H + '#receive_Y::before{content:"";width:8px;height:8px;border-radius:50%;background:#2fbf71;box-shadow:0 0 0 2px ' + PAPER + ';}',
+    H + '#receive_Y img{display:none!important;}',
+    H + '#writerInfo #receive_Y::after{content:"접수중";}',
+    /* PC 상세 옵션 */
+    H + '#rightInfo #goodsInfo .left_right_dl dl:first-child{color:' + MUTED + '!important;}',
+    H + '#rightInfo #goodsInfo .left_right_dl dl:last-child{color:' + INK + '!important;font-weight:700;}',
+    H + '#rightInfo #goodsInfo .left_right_dl + .left_right_dl{border-top:2px dashed ' + DASH + ';}',
+    /* PC 가격 옵션 */
+    H + '#rightInfo #goodsOrder .goodsTitle_op{color:' + INK + '!important;font-weight:700!important;}',
+    /* 선택 상자·입력·추가 버튼은 크기를 그대로 두고(줄바꿈 방지) 테두리를 안쪽 그림자로 그린다 */
+    H + '#rightInfo #goodsOrder .opBox{background-color:' + CREAM + '!important;box-shadow:inset 0 0 0 2px ' + INK + '!important;border-radius:10px!important;}',
+    H + '#rightInfo #goodsOrder .add_price{background-color:' + CREAM + '!important;border-color:' + INK + '!important;box-shadow:inset 0 0 0 1px ' + INK + '!important;border-radius:10px!important;width:196px!important;}',
+    H + '#rightInfo #goodsOrder .addBtn{background-color:' + YELLOW + '!important;color:' + INK + '!important;box-shadow:inset 0 0 0 2px ' + INK + '!important;border-radius:999px!important;font-weight:700!important;}',
+    H + '#rightInfo #goodsOrder .orderline{border-color:' + INK + '!important;border-top-style:dashed!important;}',
+    H + '#rightInfo #goodsOrder .totalTitle{color:' + INK + '!important;font-weight:700!important;}',
+    H + '#rightInfo #goodsOrder .totalPrice,' + H + '#rightInfo #goodsOrder .totalPrice font{font-family:' + DISPLAY + '!important;font-weight:400!important;color:' + INK + '!important;}',
+    H + '#rightInfo #goodsOrder .guide .orange{color:' + ORANGE_DEEP + '!important;font-weight:700;}',
+    /* 문의·주문 버튼: 알약 */
+    H + '#rightInfo .btn_qna,' + H + '#rightInfo .btn_order{border:3px solid ' + INK + '!important;border-radius:999px!important;font-family:' + BODY + '!important;font-weight:700!important;transition:transform .12s,box-shadow .12s;box-sizing:border-box!important;}',
+    H + '#rightInfo .btn_qna{background:' + PAPER + '!important;color:' + INK + '!important;box-shadow:4px 4px 0 ' + INK + '!important;}',
+    H + '#rightInfo .btn_order{background:' + INK + '!important;color:' + YELLOW + '!important;box-shadow:4px 4px 0 ' + ORANGE + '!important;margin-bottom:14px!important;}',
+    H + '#rightInfo .btn_qna:hover,' + H + '#rightInfo .btn_order:hover{transform:translate(-2px,-2px);}',
+    /* 모바일 작가 정보 */
+    H + '#writerInfo #wrInfo .round_face{border:3px solid ' + INK + '!important;border-radius:50%!important;box-shadow:3px 3px 0 ' + YELLOW + '!important;background-color:' + CREAM + '!important;box-sizing:border-box!important;}',
+    H + '#writerInfo .nic_name,' + H + '#writerInfo .nic_name a{font-family:' + DISPLAY + '!important;font-weight:400!important;color:' + INK + '!important;}',
+    H + '#writerInfo .brief{color:' + MUTED + '!important;}',
+    H + '#writerInfo .cont_hidden{background:' + CREAM + '!important;border:2px solid ' + INK + '!important;border-radius:14px!important;padding:14px 16px!important;}',
+    H + '#writerInfo .cont_hidden .orange{color:' + ORANGE_DEEP + '!important;}',
+    /* 모바일 가격 보기·옵션 */
+    H + '#select_option .folder_open{background-color:' + INK + '!important;color:' + YELLOW + '!important;font-family:' + DISPLAY + '!important;font-weight:400!important;border-radius:18px!important;margin:12px 14px!important;width:auto!important;border:0!important;}',
+    H + '#select_option .opSelect{background-color:' + CREAM + '!important;border:2px solid ' + INK + '!important;border-radius:12px!important;color:' + INK + '!important;}',
+    H + '#select_option ol.add_price{border:2px solid ' + INK + '!important;border-radius:12px!important;overflow:hidden!important;background-color:' + CREAM + '!important;}',
+    H + '#select_option ol.add_price input{background-color:transparent!important;}',
+    H + '#select_option ol.add_price dl.orange{background-color:' + YELLOW + '!important;color:' + INK + '!important;font-weight:700;}',
+    H + '#select_option .tPrice #totalPrice{color:' + INK + '!important;font-weight:700!important;}',
+    H + '#select_option .order_guide .orange{color:' + ORANGE_DEEP + '!important;}',
+    H + '#select_option .btn1,' + H + '#select_option .btn2{background:transparent!important;border:0!important;}',
+    H + '#select_option .btn1 a,' + H + '#select_option .btn2 a{display:block!important;width:auto!important;margin-right:5px!important;border:3px solid ' + INK + '!important;border-radius:999px!important;font-weight:700!important;}',
+    H + '#select_option .btn1 a{background:' + PAPER + '!important;color:' + INK + '!important;box-shadow:4px 4px 0 ' + INK + '!important;}',
+    H + '#select_option .btn2 a{background:' + INK + '!important;color:' + YELLOW + '!important;box-shadow:4px 4px 0 ' + ORANGE + '!important;}',
+    /* 모바일 상세 옵션 */
+    'html.tokpi-host section#goodsInfo{background:' + PAPER + '!important;border:3px solid ' + INK + '!important;border-radius:18px!important;box-shadow:4px 4px 0 ' + INK + '!important;margin:14px 18px 18px 14px!important;width:auto!important;box-sizing:border-box!important;}'
+  ].join('');
+
+  function injectHostStyle() {
+    var root = document.documentElement;
+    if (!root.classList.contains('tokpi-host')) root.classList.add('tokpi-host');
+    if (document.getElementById('tokpi-artmug-host')) return;
+    var head = document.head || root;
+    HOST_FONTS.forEach(function (href) {
+      var link = document.createElement('link');
+      link.rel = 'stylesheet';
+      link.href = href;
+      head.appendChild(link);
+    });
+    var style = document.createElement('style');
+    style.id = 'tokpi-artmug-host';
+    style.textContent = HOST_CSS;
+    head.appendChild(style);
+  }
+
   function unlockDetail() {
     document.querySelectorAll('.detailinfo').forEach(function (box) {
       box.classList.remove('showstep1');
@@ -103,6 +194,7 @@
 
   function setup() {
     injectStyle();
+    injectHostStyle();
     unlockDetail();
     sendViewport();
   }
