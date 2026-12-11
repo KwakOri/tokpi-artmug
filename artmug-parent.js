@@ -103,7 +103,7 @@
     H + '#rightInfo #goodsOrder .totalPrice,' + H + '#rightInfo #goodsOrder .totalPrice font{font-family:' + DISPLAY + '!important;font-weight:400!important;color:' + INK + '!important;}',
     H + '#rightInfo #goodsOrder .guide .orange{color:' + ORANGE_DEEP + '!important;font-weight:700;}',
     /* 문의·주문 버튼: 알약 */
-    H + '#rightInfo .btn_qna,' + H + '#rightInfo .btn_order{border:3px solid ' + INK + '!important;border-radius:999px!important;font-family:' + BODY + '!important;font-weight:700!important;transition:transform .12s,box-shadow .12s;box-sizing:border-box!important;}',
+    H + '#rightInfo .btn_qna,' + H + '#rightInfo .btn_order{border:3px solid ' + INK + '!important;border-radius:999px!important;font-family:' + BODY + '!important;font-weight:700!important;transition:transform .12s,box-shadow .12s;box-sizing:border-box!important;line-height:54px!important;}',
     H + '#rightInfo .btn_qna{background:' + PAPER + '!important;color:' + INK + '!important;box-shadow:4px 4px 0 ' + INK + '!important;}',
     H + '#rightInfo .btn_order{background:' + INK + '!important;color:' + YELLOW + '!important;box-shadow:4px 4px 0 ' + ORANGE + '!important;margin-bottom:14px!important;}',
     H + '#rightInfo .btn_qna:hover,' + H + '#rightInfo .btn_order:hover{transform:translate(-2px,-2px);}',
