@@ -454,10 +454,15 @@ a.credit:hover b { text-decoration: underline; }
 @keyframes fire-spark { 0% { opacity: 0; transform: translate(0, 0) scale(.6); } 20% { opacity: 1; } 100% { opacity: 0; transform: translate(0, -26px) scale(1); } }
 @media (prefers-reduced-motion: reduce) { .fast-fire g, .fast-fire circle { animation: none; } .fire-spark { opacity: 0; } }
 .slot-fast .slot-pill { justify-self: end; }
+/* 오른쪽 찬 칸/전체 숫자(큐 #267): 제목과 같은 글꼴, 찬 칸 수만 주황 */
+.fast-side { justify-self: end; display: flex; align-items: center; gap: 12px; }
+.fast-count { font-family: var(--display); font-weight: 400; font-size: 30px; line-height: 1; color: var(--ink); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.fast-count b { font-weight: 400; color: var(--orange); }
+.slot-fast.is-full .fast-count { opacity: .45; }
 .slot.slot-fast { transform: none; }
 .slot-fast.is-full { background: #f3efe2; }
 .slot-fast.is-full .fast-title, .slot-fast.is-full .slot-dots { opacity: .45; }
-.slot-fast.is-full::after { right: 112px; bottom: auto; top: 50%; translate: 0 -50%; }
+.slot-fast.is-full::after { right: 190px; bottom: auto; top: 50%; translate: 0 -50%; }
 .slot-note { text-align: center; margin-top: 22px; font-size: 13px; color: var(--muted); }
 .slot-badge {
   display: inline-flex; align-items: center; gap: 8px; margin-top: 18px; text-decoration: none; color: var(--ink);
@@ -510,6 +515,8 @@ a.credit:hover b { text-decoration: underline; }
   .slot-fast { max-width: 340px; grid-template-columns: 1fr auto; grid-template-areas: 'title pill' 'mid mid'; padding: 18px 20px 16px; margin-bottom: 22px; }
   .slot-fast .fast-title { grid-area: title; }
   .slot-fast .slot-pill { grid-area: pill; }
+  .slot-fast .fast-side { grid-area: pill; }
+  .fast-count { font-size: 26px; }
   .slot-fast .slot-dots { grid-area: mid; margin: 16px 0 10px; }
   .slot-fast.is-full::after { right: 16px; top: auto; bottom: 14px; translate: none; }
   .slot:nth-child(2) { transform: none; }

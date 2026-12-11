@@ -691,7 +691,9 @@
     box.className = 'slot slot-fast is-' + kind;
     box.innerHTML = '<h3 class="fast-title">빠른 마감</h3>' +
       '<div class="slot-dots fast-seats" role="img" aria-label="빠른 마감 ' + total + '자리 중 ' + used + '자리 예약">' + seats + '</div>' +
-      (kind === 'full' ? '<span class="slot-pill">' + SLOT_PILL.full() + '</span>' : '');
+      /* 오른쪽: 찬 칸 수/전체 칸 수 숫자만(큐 #267), 칸 그리는 used·total 그대로 */
+      '<div class="fast-side"><span class="fast-count" aria-hidden="true"><b>' + used + '</b>/' + total + '</span>' +
+      (kind === 'full' ? '<span class="slot-pill">' + SLOT_PILL.full() + '</span>' : '') + '</div>';
     box.hidden = false;
     fastOpen = kind === 'open';
     sendHeight(true);
