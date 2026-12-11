@@ -293,6 +293,17 @@ a.credit:hover b { text-decoration: underline; }
 .opt .switch { width: 50px; height: 28px; }
 .opt .slider::before { width: 16px; height: 16px; }
 .opt .switch input:checked + .slider::before { transform: translateX(22px); }
+/* 개수 옵션(플랫폼 추가): 스위치 자리에 − 숫자 + (큐 #249) */
+.opt-count { cursor: default; }
+.stepper { flex: none; display: inline-flex; align-items: center; gap: 6px; }
+.stepper button {
+  width: 30px; height: 30px; padding: 0; border: 2px solid var(--ink); border-radius: 50%; background: var(--paper);
+  font: 700 18px/1 var(--body); color: var(--ink); cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+}
+.stepper button:hover:not(:disabled) { background: var(--yellow); }
+.stepper button:disabled { opacity: .35; cursor: default; }
+.stepper button:focus-visible { outline: 3px solid var(--purple); outline-offset: 2px; }
+.stepper output { min-width: 18px; text-align: center; font-weight: 700; font-size: 16px; }
 .switch input:focus-visible + .slider { outline: 3px solid var(--purple); outline-offset: 2px; }
 .estimate-sum {
   border: var(--line); border-radius: 24px; padding: 20px 24px; margin-top: 6px;
@@ -510,7 +521,7 @@ a.credit:hover b { text-decoration: underline; }
   .opt { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "text switch" "price switch"; column-gap: 12px; row-gap: 4px; }
   .opt-text { grid-area: text; }
   .opt-price { grid-area: price; font-size: 14px; }
-  .opt .switch { grid-area: switch; }
+  .opt .switch, .opt .stepper { grid-area: switch; }
   .closing h2 { font-size: 28px; }
 }
 

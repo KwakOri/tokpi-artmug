@@ -182,8 +182,10 @@
   var ASK = '별도 문의';
   var state = {};
   var tiers = {}; /* 금액 구간 옵션: 구간 시작 금액(원) 목록 */
+  var counts = {}; /* 개수 옵션: 고른 개수 */
   C.options.forEach(function (o) {
     state[o.id] = !!o.on;
+    if (o.kind === 'count') { counts[o.id] = 0; state[o.id] = false; }
     if (o.kind === 'tier') tiers[o.id] = (o.tiers || []).slice();
   });
   var man = function (n) { return n % 10000 ? won(n) : (n / 10000).toLocaleString('ko-KR') + '만 원'; };
@@ -215,6 +217,7 @@
     if (o.ask) return ASK;
     if (o.value == null) return TBD;
     if (o.kind === 'tier') return picked ? '+' + won(tierCost(o)) : '구간당 +' + won(o.value);
+    if (o.kind === 'count') return picked ? '+' + won(o.value * counts[o.id]) : '개당 +' + won(o.value);
     return o.kind === 'percent' ? '+' + o.value + '%' : '+' + won(o.value);
   }
 
@@ -224,8 +227,21 @@
   C.options.forEach(function (o) {
     var g = document.createElement('div');
     g.className = 'opt-group';
-    var l = document.createElement('label');
-    if (o.pair) {
+    var l = document.createElement(o.kind === 'count' ? 'div' : 'label');
+    if (o.kind === 'count') {
+      /* 개수 옵션: 스위치 대신 −/+ (숨은 체크 상자는 「고름」 표시용) */
+      l.className = 'opt opt-count';
+      l.innerHTML = '<span class="opt-text"><b>' + o.label + '</b>' + (o.note ? '<small>' + o.note + '</small>' : '') + '</span>' +
+        '<em class="opt-price">' + optPrice(o) + '</em><span class="stepper"><button type="button" data-d="-1" aria-label="' + o.label + ' 하나 빼기">−</button>' +
+        '<output aria-live="polite">0</output><button type="button" data-d="1" aria-label="' + o.label + ' 하나 더하기">+</button></span>' +
+        '<input type="checkbox" hidden value="' + o.id + '">';
+      $$('.stepper button', l).forEach(function (bt) {
+        bt.addEventListener('click', function () {
+          counts[o.id] = Math.max(0, Math.min(o.max || 9, counts[o.id] + (+bt.getAttribute('data-d'))));
+          setOpt(o.id, counts[o.id] > 0);
+        });
+      });
+    } else if (o.pair) {
       /* 묶음 칸 안의 버튼: 누르면 켜지고 다시 누르면 꺼진다 */
       l.className = 'seg-opt';
       l.innerHTML = '<input type="checkbox" value="' + o.id + '"><b>' + (o.short || o.label) +
@@ -454,11 +470,18 @@
     C.options.forEach(function (o) {
       inputs[o.id].checked = state[o.id];
       groups[o.id].classList.toggle('is-on', state[o.id]);
+      if (o.kind === 'count') syncCount(o);
     });
     var visual = C.options.some(function (o) { return o.preview && (o.id === id || o.parent === id); });
     if (visual) sendPreview();
     shakeStage();
     render();
+  }
+  function syncCount(o) {
+    var g = groups[o.id], n = counts[o.id];
+    $('.stepper output', g).textContent = n;
+    $('.stepper [data-d="-1"]', g).disabled = n <= 0;
+    $('.stepper [data-d="1"]', g).disabled = n >= (o.max || 9);
   }
   function shakeStage() {
     var st = $('#stage'), pop = $('#pop');
@@ -502,7 +525,7 @@
   function pickRows(opts) {
     var rows = [{ base: true, label: C.base.name, sub: C.base.items.concat(['수정 ' + C.revision + '회']).join(' · '), price: C.base.price == null ? TBD : won(C.base.price) }];
     return rows.concat(opts.map(function (o) {
-      return { label: o.label, sub: o.kind === 'tier' ? tierRanges(o).join(' · ') || '아직 구간을 나누지 않았어요' : '', price: optPrice(o, true) };
+      return { label: o.kind === 'count' ? o.label + ' ' + counts[o.id] + '개' : o.label, sub: o.kind === 'tier' ? tierRanges(o).join(' · ') || '아직 구간을 나누지 않았어요' : '', price: optPrice(o, true) };
     }));
   }
 
@@ -514,7 +537,7 @@
     opts.forEach(function (o) {
       if (o.ask) return;
       if (total == null || o.value == null) { total = null; return; }
-      if (o.kind === 'percent') pct += o.value; else total += o.kind === 'tier' ? tierCost(o) : o.value;
+      if (o.kind === 'percent') pct += o.value; else total += o.kind === 'tier' ? tierCost(o) : o.kind === 'count' ? o.value * counts[o.id] : o.value;
     });
     if (total != null) total += Math.round(total * pct / 100);
     var full = total;
@@ -539,7 +562,7 @@
     sendHeight(false);
   }
 
-  C.options.forEach(function (o) { groups[o.id].classList.toggle('is-on', state[o.id]); });
+  C.options.forEach(function (o) { groups[o.id].classList.toggle('is-on', state[o.id]); if (o.kind === 'count') syncCount(o); });
   render();
 
   /* ---------- 슬롯: 구글 시트 「공개」 탭 CSV ---------- */
