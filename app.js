@@ -626,25 +626,26 @@
     }
   }
 
-  /* ---------- 빠른 마감(큐 #238·#239) ----------
-   * 일반 슬롯과 따로 세는 별도 슬롯. 시트 「빠른 마감」 탭(「공개」와 같은 칸)을 같은 방식으로 읽는다.
-   * 슬롯 칸 위에 띠 하나: 이번 달부터 보이는 달 가운데 처음 열린 달(없으면 첫 달)을 보여 준다.
+  /* ---------- 빠른 마감(큐 #238·#239·#240) ----------
+   * 일반 슬롯과 따로 세는 별도 칸. 달 구분 없이 상시 칸 하나(예: 2칸)를 함께 쓴다.
+   * 시트 「빠른 마감」 탭 한 줄: 전체 | 사용 중 | 남음 | 상태(받는 중·마감). 빠른 마감 주문이 납품·완료되면 칸이 빈다.
    */
   function renderFast(rows) {
     var box = $('#fastSlot');
-    if (!box) return;
-    var now = new Date();
-    var cur = now.getFullYear() + '-' + ('0' + (now.getMonth() + 1)).slice(-2);
-    var list = rows.map(slotState).filter(function (s) { return /^\d{4}-\d{2}/.test(s.month) && s.month.slice(0, 7) >= cur; }).slice(0, (C.slots && C.slots.months) || 3);
-    if (!list.length) return;
-    var s = list.filter(function (x) { return x.kind === 'open'; })[0] || list[0];
+    if (!box || !rows.length) return;
+    var r = rows[0];
+    var total = Math.max(0, parseInt(r[0], 10) || 0);
+    var used = Math.min(total, Math.max(0, parseInt(r[1], 10) || 0));
+    var left = total - used;
+    var kind = ((r[3] || '').trim() === '마감' || left <= 0) ? 'full' : 'open';
+    if (!total) kind = 'full';
     var dots = '';
-    for (var i = 0; i < s.total; i++) dots += '<i class="' + (i < s.booked ? 'is-booked' : '') + '"></i>';
-    box.className = 'slot slot-fast is-' + s.kind;
+    for (var i = 0; i < total; i++) dots += '<i class="' + (i < used ? 'is-booked' : '') + '"></i>';
+    box.className = 'slot slot-fast is-' + kind;
     box.innerHTML = '<h3 class="fast-title">빠른 마감</h3>' +
-      '<div class="fast-mid"><b class="fast-month">' + s.label.replace(/<\/?small>/g, '').replace('년', '년 ') + '</b>' +
-      (s.kind === 'off' ? '' : '<div class="slot-dots" aria-label="빠른 마감 ' + s.total + '자리 중 ' + s.booked + '자리 예약">' + dots + '</div>') + '</div>' +
-      '<span class="slot-pill">' + SLOT_PILL[s.kind](s) + '</span>';
+      '<div class="fast-mid"><b class="fast-left">남은 ' + left + '/' + total + '</b>' +
+      '<div class="slot-dots" aria-label="빠른 마감 ' + total + '칸 중 ' + used + '칸 사용 중">' + dots + '</div></div>' +
+      '<span class="slot-pill">' + (kind === 'open' ? left + '자리 남음' : '마감') + '</span>';
     box.hidden = false;
     sendHeight(true);
   }

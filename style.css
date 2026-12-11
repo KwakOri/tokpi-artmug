@@ -415,7 +415,7 @@ a.credit:hover b { text-decoration: underline; }
 }
 .slot-fast .fast-title { font-family: var(--display); font-weight: 400; font-size: 30px; line-height: 1.1; color: var(--ink); }
 .slot-fast .fast-mid { display: flex; align-items: center; gap: 14px; }
-.slot-fast .fast-month { font-size: 15px; font-weight: 700; color: var(--orange-deep); }
+.slot-fast .fast-left { font-size: 15px; font-weight: 700; color: var(--orange-deep); }
 .slot-fast .slot-dots { margin: 0; }
 .slot-fast .slot-dots i { border-color: var(--orange); background: #ffe2c9; }
 .slot-fast .slot-dots i.is-booked { border: 2px solid var(--ink); background: var(--orange); box-shadow: inset 0 0 0 4px var(--apricot); }
