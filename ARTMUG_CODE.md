@@ -12,7 +12,7 @@
     가격은 상품 정보를 확인해 주세요.
   </div>
   <div name="stage">
-    <iframe src="https://kwakori.github.io/tokpi-artmug/?v=3" width="1180" height="760" scrolling="no" frameborder="0" allow="clipboard-write" title="tokpi 채팅창 주문제작" style="display:block;width:100%;max-width:1180px;height:760px;border:0;margin:0 auto;"></iframe>
+    <iframe src="https://kwakori.github.io/tokpi-artmug/?v=4" width="1180" height="760" scrolling="no" frameborder="0" allow="clipboard-write" title="tokpi 채팅창 주문제작" style="display:block;width:100%;max-width:1180px;height:760px;border:0;margin:0 auto;"></iframe>
   </div>
 </section>
 ```
@@ -22,13 +22,13 @@
 ## 2. PC 커스텀 메뉴
 
 ```html
-<script src="https://kwakori.github.io/tokpi-artmug/artmug-parent.js?v=1"></script>
+<script src="https://kwakori.github.io/tokpi-artmug/artmug-parent.js?v=2"></script>
 ```
 
 ## 3. 모바일 커스텀 메뉴
 
 ```html
-<script src="https://kwakori.github.io/tokpi-artmug/artmug-parent.js?v=1"></script>
+<script src="https://kwakori.github.io/tokpi-artmug/artmug-parent.js?v=2"></script>
 ```
 
 ## 포트폴리오(PREVIEW)에 새 작업을 넣을 때
@@ -54,7 +54,7 @@
 
 ### A. 본문 끝에 스크립트를 같이 넣어 보기
 
-1번 본문 코드 맨 아래(`</section>` 뒤)에 커스텀 메뉴용 `<script src=…artmug-parent.js?v=1>` 줄을 붙여 HTML 모드로 저장한다.
+1번 본문 코드 맨 아래(`</section>` 뒤)에 커스텀 메뉴용 `<script src=…artmug-parent.js?v=2>` 줄을 붙여 HTML 모드로 저장한다.
 저장 뒤 노란 안내 상자가 사라지고 iframe이 끝까지 펼쳐지면 성공. 상자가 그대로면 본문에서도 스크립트가 지워진 것 → B.
 
 ### B. 스크립트 없이 (iframe 안에서 스크롤)
