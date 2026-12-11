@@ -626,53 +626,37 @@
     }
   }
 
-  /* ---------- 빠른 마감(큐 #238) ---------- */
-  function fastState(r) {
-    var ym = /(\d{4})\D+(\d{1,2})/.exec(r[0] || '');
-    var total = Math.max(0, parseInt(r[1], 10) || 0);
-    var booked = Math.max(0, parseInt(r[2], 10) || 0);
-    var left = Math.max(0, total - booked);
-    var st = String(r[4] || '').trim();
-    var extra = parseInt(String(r[5] || '').replace(/[^0-9]/g, ''), 10);
-    var period = String(r[6] || '').trim();
-    return {
-      month: ym ? ym[1] + '-' + ('0' + ym[2]).slice(-2) : '',
-      left: left, open: st !== '마감' && left > 0,
-      extra: extra > 0 ? extra : null, period: period && period !== '미정' ? period : '',
-      note: String(r[7] || '').trim(),
-    };
-  }
-
+  /* ---------- 빠른 마감(큐 #238·#239) ----------
+   * 일반 슬롯과 따로 세는 별도 슬롯. 시트 「빠른 마감」 탭(「공개」와 같은 칸)을 같은 방식으로 읽는다.
+   * 슬롯 칸 위에 띠 하나: 이번 달부터 보이는 달 가운데 처음 열린 달(없으면 첫 달)을 보여 준다.
+   */
   function renderFast(rows) {
-    var box = $('#fastBox');
+    var box = $('#fastSlot');
     if (!box) return;
     var now = new Date();
     var cur = now.getFullYear() + '-' + ('0' + (now.getMonth() + 1)).slice(-2);
-    var list = rows.map(fastState).filter(function (s) { return /^\d{4}-\d{2}$/.test(s.month) && s.month >= cur; });
-    var open = list.filter(function (s) { return s.open; });
-    box.classList.toggle('is-full', !open.length);
-    $('#fastPill').textContent = open.length ? open.reduce(function (n, s) { return n + s.left; }, 0) + '자리 남음' : '마감';
-    $('#fastList').innerHTML = open.map(function (s) {
-      var bits = [s.left + '자리'];
-      if (s.extra) bits.push('추가 ' + s.extra.toLocaleString('ko-KR') + '원');
-      if (s.period) bits.push(s.period);
-      return '<li><b>' + monthLabel(s.month).replace(/<\/?small>/g, '').replace('년', '년 ') + '</b><span>' + bits.join(' · ') + '</span>' + (s.note ? '<em>' + s.note + '</em>' : '') + '</li>';
-    }).join('');
-    $('#fastList').hidden = !open.length;
-    $('#fastSub').hidden = !!open.length;
+    var list = rows.map(slotState).filter(function (s) { return /^\d{4}-\d{2}/.test(s.month) && s.month.slice(0, 7) >= cur; }).slice(0, (C.slots && C.slots.months) || 3);
+    if (!list.length) return;
+    var s = list.filter(function (x) { return x.kind === 'open'; })[0] || list[0];
+    var dots = '';
+    for (var i = 0; i < s.total; i++) dots += '<i class="' + (i < s.booked ? 'is-booked' : '') + '"></i>';
+    box.className = 'slot slot-fast is-' + s.kind;
+    box.innerHTML = '<h3 class="fast-title">빠른 마감</h3>' +
+      '<div class="fast-mid"><b class="fast-month">' + s.label.replace(/<\/?small>/g, '').replace('년', '년 ') + '</b>' +
+      (s.kind === 'off' ? '' : '<div class="slot-dots" aria-label="빠른 마감 ' + s.total + '자리 중 ' + s.booked + '자리 예약">' + dots + '</div>') + '</div>' +
+      '<span class="slot-pill">' + SLOT_PILL[s.kind](s) + '</span>';
     box.hidden = false;
     sendHeight(true);
   }
 
   if (C.fast) {
-    var fastRows = /[?&]fast=demo\b/.test(location.search) ? C.fast.demo : C.fast.rows || [];
-    if (C.fast.csvUrl && fastRows === C.fast.rows) {
+    if (/[?&]fast=demo\b/.test(location.search)) {
+      renderFast(C.fast.demo);
+    } else if (C.fast.csvUrl) {
       fetch(C.fast.csvUrl, { cache: 'no-store' })
         .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
         .then(function (t) { renderFast(parseCsv(t).slice(1)); })
-        .catch(function () { renderFast(fastRows); });
-    } else {
-      renderFast(fastRows);
+        .catch(function () { /* 시트를 못 읽으면 빠른 마감 칸을 숨긴 채로 둔다 */ });
     }
   }
 
