@@ -60,6 +60,8 @@
     /* 진행 건수·패널티: 크림 칩 두 개를 한 줄로, 숫자만 노랑 알약(큐 #265) */
     H + '#rightInfo #profile .after{display:flex!important;flex-wrap:wrap;justify-content:center;gap:8px;margin:14px 16px 0!important;padding:0!important;float:none!important;width:auto!important;}',
     H + '#rightInfo #profile .after>div{display:inline-flex!important;align-items:center;gap:5px;background:' + CREAM + '!important;border:2px solid ' + INK + '!important;border-radius:999px!important;padding:5px 12px 5px 6px!important;font-family:' + BODY + '!important;font-size:13px!important;font-weight:600!important;line-height:1.2!important;color:' + INK + '!important;white-space:nowrap;box-sizing:border-box!important;margin:0!important;float:none!important;clear:none!important;}',
+    /* 패널티 칩은 글자로 시작: 왼쪽도 12px로 좌우 같게(큐 #266) */
+    H + '#rightInfo #profile .after>div:not(.orange){padding-left:12px!important;}',
     H + '#rightInfo #profile .after>div b{display:inline-block;min-width:22px;padding:2px 7px!important;border-radius:999px!important;background:' + YELLOW + '!important;border:1.5px solid ' + INK + '!important;color:' + INK + '!important;font-family:' + BODY + '!important;font-weight:800!important;font-size:13px!important;line-height:1.2!important;text-align:center;box-sizing:border-box!important;}',
     H + '#rightInfo #profile .contact{background:' + CREAM + '!important;border:2px solid ' + INK + '!important;border-radius:14px!important;margin:14px 16px 18px!important;width:auto!important;padding:14px 12px!important;box-sizing:border-box!important;}',
     H + '#rightInfo #profile .contact .orange{color:' + ORANGE_DEEP + '!important;}',
@@ -188,6 +190,7 @@
     H + '#writerInfo .brief{color:' + MUTED + '!important;}',
     /* 진행 건수·패널티: PC와 같은 크림 칩 한 줄(큐 #265) */
     H + '#writerInfo #wrInfo_detail>ul.clear{display:inline-flex!important;align-items:center;gap:5px;background:' + CREAM + '!important;border:2px solid ' + INK + '!important;border-radius:999px!important;padding:5px 12px 5px 6px!important;font-family:' + BODY + '!important;font-size:13px!important;font-weight:600!important;line-height:1.2!important;color:' + INK + '!important;white-space:nowrap;box-sizing:border-box!important;margin:12px 6px 0 0!important;float:none!important;clear:none!important;vertical-align:middle;}',
+    H + '#writerInfo #wrInfo_detail>ul.clear:not(.orange){padding-left:12px!important;}',
     H + '#writerInfo #wrInfo_detail>ul.clear b{display:inline-block;min-width:22px;padding:2px 7px!important;border-radius:999px!important;background:' + YELLOW + '!important;border:1.5px solid ' + INK + '!important;color:' + INK + '!important;font-family:' + BODY + '!important;font-weight:800!important;font-size:13px!important;line-height:1.2!important;text-align:center;box-sizing:border-box!important;}',
     H + '#writerInfo .cont_hidden{background:' + CREAM + '!important;border:2px solid ' + INK + '!important;border-radius:14px!important;padding:14px 16px!important;}',
     H + '#writerInfo .cont_hidden .orange{color:' + ORANGE_DEEP + '!important;}',
