@@ -196,9 +196,12 @@
     H + '#select_option .btn1,' + H + '#select_option .btn2{background:transparent!important;border:0!important;}',
     /* 모바일 문의·주문 버튼 사이를 조금 더 띄움(큐 #244, 원래 11px) */
     H + '#select_option .btn1{margin-bottom:20px!important;}',
-    H + '#select_option .btn1 a,' + H + '#select_option .btn2 a{display:block!important;width:auto!important;margin-right:5px!important;border:3px solid ' + INK + '!important;border-radius:999px!important;font-weight:700!important;}',
+    H + '#select_option .btn1 a{display:block!important;width:auto!important;margin-right:5px!important;border:3px solid ' + INK + '!important;border-radius:999px!important;font-weight:700!important;}',
     H + '#select_option .btn1 a{background:' + PAPER + '!important;color:' + INK + '!important;box-shadow:4px 4px 0 ' + INK + '!important;}',
-    H + '#select_option .btn2 a{background:' + INK + '!important;color:' + YELLOW + '!important;box-shadow:4px 4px 0 ' + ORANGE + '!important;}',
+    /* 주문 버튼은 알약을 ul.btn2 자체에 칠한다(큐 #257). 로그인하면 안쪽에 a 없이 글자만 들어가서
+     * a에만 칠하면 바탕이 투명해져 흰 글자만 남았다. 안쪽 요소는 투명하게 두고 클릭은 그대로 둔다. */
+    H + '#select_option ul.btn2{display:block!important;width:auto!important;height:auto!important;margin-right:5px!important;background:' + INK + '!important;color:' + YELLOW + '!important;border:3px solid ' + INK + '!important;border-radius:999px!important;box-shadow:4px 4px 0 ' + ORANGE + '!important;font-weight:700!important;line-height:48px!important;cursor:pointer;}',
+    H + '#select_option ul.btn2>*{display:block!important;width:auto!important;margin:0!important;background:transparent!important;color:' + YELLOW + '!important;border:0!important;border-radius:0!important;box-shadow:none!important;font-weight:700!important;}',
     /* 모바일 상세 옵션 */
     'html.tokpi-host section#goodsInfo{background:' + PAPER + '!important;border:3px solid ' + INK + '!important;border-radius:18px!important;box-shadow:4px 4px 0 ' + INK + '!important;margin:14px 18px 18px 14px!important;width:auto!important;box-sizing:border-box!important;}'
   ].join('');
