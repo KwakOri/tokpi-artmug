@@ -73,7 +73,25 @@
     /* PC 가격 옵션 */
     H + '#rightInfo #goodsOrder .goodsTitle_op{color:' + INK + '!important;font-weight:700!important;}',
     /* 선택 상자·입력·추가 버튼은 크기를 그대로 두고(줄바꿈 방지) 테두리를 안쪽 그림자로 그린다 */
-    H + '#rightInfo #goodsOrder .opBox{background-color:' + CREAM + '!important;box-shadow:inset 0 0 0 2px ' + INK + '!important;border-radius:10px!important;}',
+    /* PC 가격 옵션 선택 상자(아트머그 opSelectBox: 글자 칸 + 화살표 img + 목록). 큐 #244
+     * 제목을 위로 올리고 상자를 카드 폭에 맞춘다. 화살표 gif는 투명하게 두고(누르는 자리는 그대로) CSS 꺾쇠를 그린다.
+     * 목록은 상자 바로 아래에 겹쳐 띄운다. 모바일(select 태그)은 건드리지 않는다. */
+    H + '#rightInfo #goodsOrder #optionDiv .clearfix{display:block!important;}',
+    H + '#rightInfo #goodsOrder #optionDiv .goodsTitle_op{float:none!important;display:block!important;width:auto!important;margin:0 0 6px 2px!important;font-size:14px!important;}',
+    H + '#rightInfo #goodsOrder #optionDiv .goodsText{float:none!important;width:auto!important;}',
+    H + '#rightInfo #goodsOrder .opBox{float:none!important;position:relative!important;width:100%!important;height:42px!important;box-sizing:border-box!important;background:' + PAPER + '!important;border:2px solid ' + INK + '!important;border-radius:12px!important;box-shadow:none!important;cursor:pointer;}',
+    H + '#rightInfo #goodsOrder .opBox:hover{background:' + CREAM + '!important;}',
+    H + '#rightInfo #goodsOrder .opBox>div:nth-child(1){width:calc(100% - 40px)!important;height:38px!important;padding:0 0 0 14px!important;box-sizing:border-box!important;display:flex!important;align-items:center;}',
+    H + '#rightInfo #goodsOrder .opBox>div:nth-child(1)>*{font-size:14px!important;color:' + INK + '!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}',
+    H + '#rightInfo #goodsOrder .opBox>div:nth-child(2){position:relative!important;width:36px!important;height:38px!important;}',
+    H + '#rightInfo #goodsOrder .opBox>div:nth-child(2) img{display:block!important;width:36px!important;height:38px!important;padding:0!important;opacity:0!important;}',
+    H + '#rightInfo #goodsOrder .opBox>div:nth-child(2)::after{content:"";position:absolute;left:11px;top:13px;width:8px;height:8px;border-right:2.5px solid ' + INK + ';border-bottom:2.5px solid ' + INK + ';transform:rotate(45deg);pointer-events:none;transition:transform .15s,top .15s;}',
+    H + '#rightInfo #goodsOrder .opBox:has(img[src*="select_up"])>div:nth-child(2)::after{transform:rotate(-135deg);top:17px;}',
+    H + '#rightInfo #goodsOrder .opBox:has(img[src*="select_up"]){background:' + CREAM + '!important;}',
+    H + '#rightInfo #goodsOrder .opBox>div:nth-child(3){position:absolute!important;top:44px!important;left:-2px!important;right:-2px!important;float:none!important;min-width:0!important;margin:0!important;border:2px solid ' + INK + '!important;border-radius:12px!important;background:' + PAPER + '!important;box-shadow:3px 3px 0 ' + INK + '!important;overflow:hidden!important;padding:4px 0!important;}',
+    H + '#rightInfo #goodsOrder .opBox>div:nth-child(3)>div{padding:9px 14px!important;min-height:0!important;}',
+    H + '#rightInfo #goodsOrder .opBox>div:nth-child(3)>div:hover{background:' + LILAC_BG + '!important;}',
+    H + '#rightInfo #goodsOrder .opBox>div:nth-child(3)>div>*{font-size:14px!important;color:' + INK + '!important;}',
     H + '#rightInfo #goodsOrder .add_price{background-color:' + CREAM + '!important;border-color:' + INK + '!important;box-shadow:inset 0 0 0 1px ' + INK + '!important;border-radius:10px!important;width:196px!important;}',
     H + '#rightInfo #goodsOrder .addBtn{background-color:' + YELLOW + '!important;color:' + INK + '!important;box-shadow:inset 0 0 0 2px ' + INK + '!important;border-radius:999px!important;font-weight:700!important;}',
     H + '#rightInfo #goodsOrder .orderline{border-color:' + INK + '!important;border-top-style:dashed!important;}',
@@ -100,6 +118,8 @@
     H + '#select_option .tPrice #totalPrice{color:' + INK + '!important;font-weight:700!important;}',
     H + '#select_option .order_guide .orange{color:' + ORANGE_DEEP + '!important;}',
     H + '#select_option .btn1,' + H + '#select_option .btn2{background:transparent!important;border:0!important;}',
+    /* 모바일 문의·주문 버튼 사이를 조금 더 띄움(큐 #244, 원래 11px) */
+    H + '#select_option .btn1{margin-bottom:20px!important;}',
     H + '#select_option .btn1 a,' + H + '#select_option .btn2 a{display:block!important;width:auto!important;margin-right:5px!important;border:3px solid ' + INK + '!important;border-radius:999px!important;font-weight:700!important;}',
     H + '#select_option .btn1 a{background:' + PAPER + '!important;color:' + INK + '!important;box-shadow:4px 4px 0 ' + INK + '!important;}',
     H + '#select_option .btn2 a{background:' + INK + '!important;color:' + YELLOW + '!important;box-shadow:4px 4px 0 ' + ORANGE + '!important;}',
