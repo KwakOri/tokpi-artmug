@@ -113,7 +113,9 @@
     H + '#topUtil{background:' + INK + '!important;border-image:linear-gradient(' + INK + ',' + INK + ') fill 0/0/0 100vmax;}',
     H + '#topUtil #logo img,' + H + '#top_menu ul img{filter:grayscale(1) brightness(.8) contrast(10);mix-blend-mode:screen;}',
     H + '#topUtil .menuTop{color:' + PAPER + '!important;font-family:' + BODY + '!important;font-weight:700!important;}',
-    H + '#topUtil .menuTop:hover{background:transparent!important;color:' + YELLOW + '!important;}',
+    /* 드롭다운이 열리면 아트머그가 글자 칸에 주황 배경을 직접 칠함 → 투명으로 막고, 드롭다운에 있는 동안 글자를 노랑으로 유지(큐 #251) */
+    H + '#topUtil .menuTop,' + H + '#topUtil .menuTop:hover{background:transparent!important;}',
+    H + '#topUtil .menuTop:hover,' + H + '#topUtil .right:hover>.menuTop,' + H + '#topUtil .right:hover>a>.menuTop{color:' + YELLOW + '!important;}',
     /* 의뢰게시판 새 글 수 배지(로그인 때만 채워지는 아트머그 .cnt_bbs): 글자 바로 오른쪽 위, 숫자 정가운데, 두 자리부터는 알약으로 늘어남(큐 #250) */
     H + '#topUtil .right>ul{left:calc(100% - 18px)!important;top:9px!important;margin:0!important;padding:0!important;list-style:none!important;}',
     H + '#topUtil .cnt_bbs{display:flex!important;align-items:center!important;justify-content:center!important;min-width:18px!important;width:auto!important;height:18px!important;padding:0 5px 1px!important;border-radius:999px!important;box-sizing:border-box!important;background:' + PAPER + '!important;color:' + ORANGE_DEEP + '!important;font-family:' + BODY + '!important;font-size:11px!important;font-weight:700!important;line-height:1!important;letter-spacing:0!important;white-space:nowrap!important;list-style:none!important;}',
@@ -122,6 +124,9 @@
     H + '#topUtil .menuTop_s ul:hover{background-color:' + MUTED + '!important;}',
     H + '#topUtil .menuTop_s ul p{color:' + PAPER + '!important;font-family:' + BODY + '!important;}',
     H + '#topbtn1,' + H + '#topbtn2{height:38px!important;line-height:34px!important;margin:13px 0 0 10px!important;padding:0 18px!important;border-radius:999px!important;box-sizing:border-box!important;font-family:' + BODY + '!important;font-weight:700!important;}',
+    /* 알약은 바 안쪽(위 13px)에 떠 있어 드롭다운(top 65px)과 14px 틈이 생김 → 투명 다리로 메워 마우스를 내려도 메뉴가 닫히지 않게(큐 #251) */
+    H + '#topbtn1,' + H + '#topbtn2{position:relative!important;}',
+    H + '#topbtn1::after,' + H + '#topbtn2::after{content:"";position:absolute;left:-10px;right:0;top:100%;height:16px;}',
     H + '#topbtn1{background:' + YELLOW + '!important;color:' + INK + '!important;border:2px solid ' + YELLOW + '!important;}',
     H + '#topbtn2{background:transparent!important;color:' + PAPER + '!important;border:2px solid ' + PAPER + '!important;}',
     H + '#topbtn1:hover,' + H + '#topbtn2:hover{background:' + LILAC + '!important;color:' + INK + '!important;border-color:' + LILAC + '!important;}',
