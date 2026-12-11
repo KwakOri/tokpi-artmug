@@ -52,7 +52,7 @@
     /* 카드 안쪽 흰 사각 바탕이 둥근 모서리 밖으로 비치지 않게 */
     H + '#rightInfo #goodsInfo>ul,' + H + '#rightInfo #goodsOrder>ul{background:transparent!important;border:0!important;}',
     /* 카드 제목 바: 진한 남색 + 노랑 글자 */
-    H + '#rightInfo #goodsInfo>.head,' + H + '#rightInfo #goodsOrder>.head{background:' + INK + '!important;color:' + YELLOW + '!important;font-family:' + DISPLAY + '!important;font-weight:400!important;font-size:19px!important;letter-spacing:.02em;border-radius:14px 14px 0 0!important;border:0!important;}',
+    H + '#rightInfo #goodsInfo>.head,' + H + '#rightInfo #goodsOrder>.head{background:' + INK + '!important;color:' + YELLOW + '!important;font-family:' + DISPLAY + '!important;font-weight:400!important;font-size:19px!important;letter-spacing:.02em;border-radius:12px!important;border:0!important;margin:8px 8px 0!important;width:auto!important;height:48px!important;line-height:48px!important;box-sizing:border-box!important;}',
     /* PC 프로필 */
     H + '#rightInfo #profile .round_face{border:3px solid ' + INK + '!important;border-radius:50%!important;box-shadow:4px 4px 0 ' + YELLOW + '!important;background-color:' + CREAM + '!important;box-sizing:border-box!important;}',
     H + '#rightInfo #profile .nic_name,' + H + '#rightInfo #profile .nic_name a{font-family:' + DISPLAY + '!important;font-weight:400!important;font-size:22px!important;color:' + INK + '!important;}',
@@ -69,6 +69,10 @@
     /* PC 상세 옵션 */
     H + '#rightInfo #goodsInfo .left_right_dl dl:first-child{color:' + MUTED + '!important;}',
     H + '#rightInfo #goodsInfo .left_right_dl dl:last-child{color:' + INK + '!important;font-weight:700;}',
+    /* 행을 flex로: 떠 있는 dl(float) 대신 한 줄에 양끝 정렬, 행 높이 같게, 점선은 행 사이 가운데(큐 #244) */
+    H + '#rightInfo #goodsInfo>ul.cf{padding:18px 24px 20px!important;}',
+    H + '#rightInfo #goodsInfo .left_right_dl{display:flex!important;justify-content:space-between;align-items:center;gap:12px;min-height:44px;height:auto!important;margin:0!important;padding:0!important;box-sizing:border-box;}',
+    H + '#rightInfo #goodsInfo .left_right_dl>dl{float:none!important;margin:0!important;line-height:1.4!important;}',
     H + '#rightInfo #goodsInfo .left_right_dl + .left_right_dl{border-top:2px dashed ' + DASH + ';}',
     /* PC 가격 옵션 */
     H + '#rightInfo #goodsOrder .goodsTitle_op{color:' + INK + '!important;font-weight:700!important;}',
