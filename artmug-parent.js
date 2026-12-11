@@ -126,6 +126,12 @@
     /* 모바일 작가 정보 */
     H + '#writerInfo #wrInfo .round_face{border:3px solid ' + INK + '!important;border-radius:50%!important;box-shadow:3px 3px 0 ' + YELLOW + '!important;background-color:' + CREAM + '!important;box-sizing:border-box!important;}',
     H + '#writerInfo .nic_name,' + H + '#writerInfo .nic_name a{font-family:' + DISPLAY + '!important;font-weight:400!important;color:' + INK + '!important;}',
+    /* 작가 줄: 사진·이름·접수중·URL복사를 한 줄 세로 가운데로(큐 #248) */
+    H + '#writerInfo #wrInfo{display:flex!important;align-items:center;}',
+    H + '#writerInfo #wrInfo>ul,' + H + '#writerInfo #wrInfo>div{float:none!important;}',
+    H + '#writerInfo #wrInfo>ul.icon{padding-top:0!important;}',
+    H + '#writerInfo #wrInfo .nic_name{line-height:1.2!important;}',
+    H + '#writerInfo #wrInfo>div.right{margin-left:auto!important;line-height:1.2!important;}',
     H + '#writerInfo .brief{color:' + MUTED + '!important;}',
     H + '#writerInfo .cont_hidden{background:' + CREAM + '!important;border:2px solid ' + INK + '!important;border-radius:14px!important;padding:14px 16px!important;}',
     H + '#writerInfo .cont_hidden .orange{color:' + ORANGE_DEEP + '!important;}',
