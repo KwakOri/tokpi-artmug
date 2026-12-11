@@ -83,19 +83,19 @@
     H + '#rightInfo #goodsOrder #optionDiv .clearfix{display:block!important;}',
     H + '#rightInfo #goodsOrder #optionDiv .goodsTitle_op{float:none!important;display:block!important;width:auto!important;margin:0 0 6px 2px!important;font-size:14px!important;}',
     H + '#rightInfo #goodsOrder #optionDiv .goodsText{float:none!important;width:auto!important;}',
-    H + '#rightInfo #goodsOrder .opBox{float:none!important;position:relative!important;width:100%!important;height:42px!important;box-sizing:border-box!important;background:' + PAPER + '!important;border:2px solid ' + INK + '!important;border-radius:12px!important;box-shadow:none!important;cursor:pointer;}',
+    H + '#rightInfo #goodsOrder .opBox{float:none!important;position:relative!important;width:100%!important;height:auto!important;min-height:42px!important;display:flex!important;align-items:center;box-sizing:border-box!important;background:' + PAPER + '!important;border:2px solid ' + INK + '!important;border-radius:12px!important;box-shadow:none!important;cursor:pointer;}',
     H + '#rightInfo #goodsOrder .opBox:hover{background:' + CREAM + '!important;}',
-    H + '#rightInfo #goodsOrder .opBox>div:nth-child(1){width:calc(100% - 40px)!important;height:38px!important;padding:0 0 0 14px!important;box-sizing:border-box!important;display:flex!important;align-items:center;}',
-    H + '#rightInfo #goodsOrder .opBox>div:nth-child(1)>*{font-size:14px!important;color:' + INK + '!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}',
-    H + '#rightInfo #goodsOrder .opBox>div:nth-child(2){position:relative!important;width:36px!important;height:38px!important;}',
+    H + '#rightInfo #goodsOrder .opBox>div:nth-child(1){flex:1 1 auto;width:auto!important;min-width:0;height:auto!important;min-height:38px!important;padding:7px 0 7px 14px!important;box-sizing:border-box!important;display:flex!important;align-items:center;}',
+    H + '#rightInfo #goodsOrder .opBox>div:nth-child(1)>*{font-size:14px!important;color:' + INK + '!important;white-space:normal!important;word-break:keep-all;overflow-wrap:anywhere;line-height:1.35!important;}',
+    H + '#rightInfo #goodsOrder .opBox>div:nth-child(2){flex:none;position:relative!important;width:36px!important;height:38px!important;}',
     H + '#rightInfo #goodsOrder .opBox>div:nth-child(2) img{display:block!important;width:36px!important;height:38px!important;padding:0!important;opacity:0!important;}',
     H + '#rightInfo #goodsOrder .opBox>div:nth-child(2)::after{content:"";position:absolute;left:11px;top:13px;width:8px;height:8px;border-right:2.5px solid ' + INK + ';border-bottom:2.5px solid ' + INK + ';transform:rotate(45deg);pointer-events:none;transition:transform .15s,top .15s;}',
     H + '#rightInfo #goodsOrder .opBox:has(img[src*="select_up"])>div:nth-child(2)::after{transform:rotate(-135deg);top:17px;}',
     H + '#rightInfo #goodsOrder .opBox:has(img[src*="select_up"]){background:' + CREAM + '!important;}',
-    H + '#rightInfo #goodsOrder .opBox>div:nth-child(3){position:absolute!important;top:44px!important;left:-2px!important;right:-2px!important;float:none!important;min-width:0!important;margin:0!important;border:2px solid ' + INK + '!important;border-radius:12px!important;background:' + PAPER + '!important;box-shadow:3px 3px 0 ' + INK + '!important;overflow:hidden!important;padding:4px 0!important;}',
-    H + '#rightInfo #goodsOrder .opBox>div:nth-child(3)>div{padding:9px 14px!important;min-height:0!important;}',
+    H + '#rightInfo #goodsOrder .opBox>div:nth-child(3){position:absolute!important;top:calc(100% + 6px)!important;left:-2px!important;right:-2px!important;float:none!important;min-width:0!important;margin:0!important;border:2px solid ' + INK + '!important;border-radius:12px!important;background:' + PAPER + '!important;box-shadow:3px 3px 0 ' + INK + '!important;overflow:hidden!important;padding:4px 0!important;}',
+    H + '#rightInfo #goodsOrder .opBox>div:nth-child(3)>div{padding:9px 14px!important;min-height:0!important;white-space:normal!important;}',
     H + '#rightInfo #goodsOrder .opBox>div:nth-child(3)>div:hover{background:' + LILAC_BG + '!important;}',
-    H + '#rightInfo #goodsOrder .opBox>div:nth-child(3)>div>*{font-size:14px!important;color:' + INK + '!important;}',
+    H + '#rightInfo #goodsOrder .opBox>div:nth-child(3)>div>*{font-size:14px!important;color:' + INK + '!important;white-space:normal!important;word-break:keep-all;overflow-wrap:anywhere;line-height:1.4!important;}',
     H + '#rightInfo #goodsOrder .add_price{background-color:' + CREAM + '!important;border-color:' + INK + '!important;box-shadow:inset 0 0 0 1px ' + INK + '!important;border-radius:10px!important;width:196px!important;}',
     H + '#rightInfo #goodsOrder .addBtn{background-color:' + YELLOW + '!important;color:' + INK + '!important;box-shadow:inset 0 0 0 2px ' + INK + '!important;border-radius:999px!important;font-weight:700!important;}',
     H + '#rightInfo #goodsOrder .orderline{border-color:' + INK + '!important;border-top-style:dashed!important;}',
@@ -107,6 +107,22 @@
     H + '#rightInfo .btn_qna{background:' + PAPER + '!important;color:' + INK + '!important;box-shadow:4px 4px 0 ' + INK + '!important;}',
     H + '#rightInfo .btn_order{background:' + INK + '!important;color:' + YELLOW + '!important;box-shadow:4px 4px 0 ' + ORANGE + '!important;margin-bottom:14px!important;}',
     H + '#rightInfo .btn_qna:hover,' + H + '#rightInfo .btn_order:hover{transform:translate(-2px,-2px);}',
+    /* 상단 바·바탕(PC #topUtil, 모바일 #top_menu). 아트머그 그림은 주황 바탕이 박혀 있어 흑백으로 바꾼 뒤 screen으로 남색에 녹임 */
+    'html.tokpi-host,' + H + 'body{background:' + CREAM + '!important;}',
+    H + '#rightInfo{background:transparent!important;}',
+    H + '#topUtil{background:' + INK + '!important;border-image:linear-gradient(' + INK + ',' + INK + ') fill 0/0/0 100vmax;}',
+    H + '#topUtil #logo img,' + H + '#top_menu ul img{filter:grayscale(1) brightness(.8) contrast(10);mix-blend-mode:screen;}',
+    H + '#topUtil .menuTop{color:' + PAPER + '!important;font-family:' + BODY + '!important;font-weight:700!important;}',
+    H + '#topUtil .menuTop:hover{background:transparent!important;color:' + YELLOW + '!important;}',
+    H + '#topUtil .menuTop_s{background-color:' + INK + '!important;border-radius:0 0 12px 12px;overflow:hidden;}',
+    H + '#topUtil .menuTop_s ul{background-color:' + INK + '!important;}',
+    H + '#topUtil .menuTop_s ul:hover{background-color:' + MUTED + '!important;}',
+    H + '#topUtil .menuTop_s ul p{color:' + PAPER + '!important;font-family:' + BODY + '!important;}',
+    H + '#topbtn1,' + H + '#topbtn2{height:38px!important;line-height:34px!important;margin:13px 0 0 10px!important;padding:0 18px!important;border-radius:999px!important;box-sizing:border-box!important;font-family:' + BODY + '!important;font-weight:700!important;}',
+    H + '#topbtn1{background:' + YELLOW + '!important;color:' + INK + '!important;border:2px solid ' + YELLOW + '!important;}',
+    H + '#topbtn2{background:transparent!important;color:' + PAPER + '!important;border:2px solid ' + PAPER + '!important;}',
+    H + '#topbtn1:hover,' + H + '#topbtn2:hover{background:' + LILAC + '!important;color:' + INK + '!important;border-color:' + LILAC + '!important;}',
+    H + '#top_menu div{background-color:' + INK + '!important;}',
     /* 모바일 작가 정보 */
     H + '#writerInfo #wrInfo .round_face{border:3px solid ' + INK + '!important;border-radius:50%!important;box-shadow:3px 3px 0 ' + YELLOW + '!important;background-color:' + CREAM + '!important;box-sizing:border-box!important;}',
     H + '#writerInfo .nic_name,' + H + '#writerInfo .nic_name a{font-family:' + DISPLAY + '!important;font-weight:400!important;color:' + INK + '!important;}',
@@ -216,9 +232,26 @@
   window.addEventListener('resize', onScroll);
   window.addEventListener('orientationchange', function () { setTimeout(sendViewport, 300); });
 
+  /* PC 가격 옵션 목록: 「( 30,000원 )」 안 띄어쓰기를 줄바꿈 없는 칸으로 바꿔 가격이 한 덩어리로 다음 줄에 가게 함 */
+  var NBSP = String.fromCharCode(160);
+  var PRICE_RE = /[(] *[0-9,]+원 *[)]/g;
+  function keepPriceTogether() {
+    var items = document.querySelectorAll('#rightInfo #goodsOrder .opBox>div:nth-child(3)>div>div');
+    for (var i = 0; i < items.length; i++) {
+      var nodes = items[i].childNodes;
+      for (var j = 0; j < nodes.length; j++) {
+        var n = nodes[j];
+        if (n.nodeType !== 3) continue;
+        var t = n.nodeValue.replace(PRICE_RE, function (m) { return m.split(' ').join(NBSP); });
+        if (t !== n.nodeValue) n.nodeValue = t;
+      }
+    }
+  }
+
   function setup() {
     injectStyle();
     injectHostStyle();
+    keepPriceTogether();
     unlockDetail();
     sendViewport();
   }
