@@ -114,6 +114,9 @@
     H + '#topUtil #logo img,' + H + '#top_menu ul img{filter:grayscale(1) brightness(.8) contrast(10);mix-blend-mode:screen;}',
     H + '#topUtil .menuTop{color:' + PAPER + '!important;font-family:' + BODY + '!important;font-weight:700!important;}',
     H + '#topUtil .menuTop:hover{background:transparent!important;color:' + YELLOW + '!important;}',
+    /* 의뢰게시판 새 글 수 배지(로그인 때만 채워지는 아트머그 .cnt_bbs): 글자 바로 오른쪽 위, 숫자 정가운데, 두 자리부터는 알약으로 늘어남(큐 #250) */
+    H + '#topUtil .right>ul{left:calc(100% - 18px)!important;top:9px!important;margin:0!important;padding:0!important;list-style:none!important;}',
+    H + '#topUtil .cnt_bbs{display:flex!important;align-items:center!important;justify-content:center!important;min-width:18px!important;width:auto!important;height:18px!important;padding:0 5px 1px!important;border-radius:999px!important;box-sizing:border-box!important;background:' + PAPER + '!important;color:' + ORANGE_DEEP + '!important;font-family:' + BODY + '!important;font-size:11px!important;font-weight:700!important;line-height:1!important;letter-spacing:0!important;white-space:nowrap!important;list-style:none!important;}',
     H + '#topUtil .menuTop_s{background-color:' + INK + '!important;border-radius:0 0 12px 12px;overflow:hidden;}',
     H + '#topUtil .menuTop_s ul{background-color:' + INK + '!important;}',
     H + '#topUtil .menuTop_s ul:hover{background-color:' + MUTED + '!important;}',
