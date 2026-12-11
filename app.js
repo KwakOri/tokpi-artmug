@@ -664,7 +664,7 @@
 
   /* ---------- 빠른 마감(큐 #238·#239·#240) ----------
    * 일반 슬롯과 따로 세는 별도 칸. 달 구분 없이 상시 칸 하나(예: 2칸)를 함께 쓴다.
-   * 점만 보이고 자리 수 문구는 없다(#247). 다 차면 「마감」 + SOLD OUT.
+   * 칸마다 톡피 아이콘(#261)만 보이고 자리 수 문구는 없다(#247). 다 차면 「마감」 + SOLD OUT.
    * 시트 「빠른 마감」 탭 한 줄: 전체 | 사용 중 | 남음 | 상태(받는 중·마감). 빠른 마감 주문이 납품·완료되면 칸이 빈다.
    */
   function renderFast(rows) {
@@ -676,11 +676,16 @@
     var left = total - used;
     var kind = ((r[3] || '').trim() === '마감' || left <= 0) ? 'full' : 'open';
     if (!total) kind = 'full';
-    var dots = '';
-    for (var i = 0; i < total; i++) dots += '<i class="' + (i < used ? 'is-booked' : '') + '"></i>';
+    /* 칸마다 톡피 아이콘 하나(큐 #261): 찬 칸 = 톡피 심볼, 빈 칸 = 같은 윤곽을 점선으로. 칸 수는 시트 「전체」를 따른다 */
+    var seats = '';
+    for (var i = 0; i < total; i++) {
+      seats += i < used
+        ? '<svg class="fast-seat is-booked" viewBox="-6 -6 677 687" aria-hidden="true" focusable="false"><use href="#tokpiSeatOn"/></svg>'
+        : '<svg class="fast-seat" viewBox="-6 -6 677 687" aria-hidden="true" focusable="false"><use href="#tokpiSeatOutline"/></svg>';
+    }
     box.className = 'slot slot-fast is-' + kind;
     box.innerHTML = '<h3 class="fast-title">빠른 마감</h3>' +
-      '<div class="slot-dots" aria-label="빠른 마감 ' + total + '자리 중 ' + used + '자리 예약">' + dots + '</div>' +
+      '<div class="slot-dots fast-seats" role="img" aria-label="빠른 마감 ' + total + '자리 중 ' + used + '자리 예약">' + seats + '</div>' +
       (kind === 'full' ? '<span class="slot-pill">' + SLOT_PILL.full() + '</span>' : '');
     box.hidden = false;
     fastOpen = kind === 'open';

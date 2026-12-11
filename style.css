@@ -429,6 +429,14 @@ a.credit:hover b { text-decoration: underline; }
 .slot-fast .slot-dots { margin: 0; }
 .slot-fast .slot-dots i { border-color: #c79400; background: #ffefa8; }
 .slot-fast .slot-dots i.is-booked { border: 2px solid var(--ink); background: var(--yellow); box-shadow: inset 0 0 0 4px #fff6d1; }
+/* 빠른 마감 칸 = 톡피 아이콘(큐 #261). 빈 칸은 톡피 바깥 윤곽만 점선(속 비움), 찬 칸은 톡피 심볼.
+   viewBox 677 단위 → 46px 이라 선 굵기·점선 길이는 path 단위(약 0.068px/단위) */
+.svg-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+.slot-fast .fast-seats { gap: 12px; }
+.fast-seat { display: block; width: 46px; height: 47px; overflow: visible; }
+.fast-seat use { fill: none; stroke: #c79400; stroke-width: 40; stroke-dasharray: 95 60; stroke-linecap: round; stroke-linejoin: round; }
+.fast-seat.is-booked use { stroke: none; }
+.fast-seat.is-booked { filter: drop-shadow(2px 2px 0 var(--orange)); }
 .slot-fast .slot-pill { justify-self: end; }
 .slot.slot-fast { transform: none; }
 .slot-fast.is-full { background: #f3efe2; }
