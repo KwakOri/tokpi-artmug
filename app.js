@@ -628,6 +628,7 @@
 
   /* ---------- 빠른 마감(큐 #238·#239·#240) ----------
    * 일반 슬롯과 따로 세는 별도 칸. 달 구분 없이 상시 칸 하나(예: 2칸)를 함께 쓴다.
+   * 보이는 것은 일반 슬롯과 같다(#241): 점 + 「n자리 남음」, 다 차면 「마감」 + SOLD OUT. 숫자 n/2는 안 쓴다.
    * 시트 「빠른 마감」 탭 한 줄: 전체 | 사용 중 | 남음 | 상태(받는 중·마감). 빠른 마감 주문이 납품·완료되면 칸이 빈다.
    */
   function renderFast(rows) {
@@ -643,9 +644,8 @@
     for (var i = 0; i < total; i++) dots += '<i class="' + (i < used ? 'is-booked' : '') + '"></i>';
     box.className = 'slot slot-fast is-' + kind;
     box.innerHTML = '<h3 class="fast-title">빠른 마감</h3>' +
-      '<div class="fast-mid"><b class="fast-left">남은 ' + left + '/' + total + '</b>' +
-      '<div class="slot-dots" aria-label="빠른 마감 ' + total + '칸 중 ' + used + '칸 사용 중">' + dots + '</div></div>' +
-      '<span class="slot-pill">' + (kind === 'open' ? left + '자리 남음' : '마감') + '</span>';
+      '<div class="slot-dots" aria-label="빠른 마감 ' + total + '자리 중 ' + used + '자리 예약">' + dots + '</div>' +
+      '<span class="slot-pill">' + SLOT_PILL[kind]({ left: left }) + '</span>';
     box.hidden = false;
     sendHeight(true);
   }
