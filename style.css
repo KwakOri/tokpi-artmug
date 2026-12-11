@@ -408,6 +408,19 @@ a.credit:hover b { text-decoration: underline; }
 .slot.is-soon { background: var(--lilac-bg); }
 .slot.is-soon .slot-pill { background: var(--lilac); }
 .slot.is-off .slot-pill { background: var(--dash); }
+/* 빠른 마감(큐 #238) */
+.fast { max-width: 824px; margin: 28px auto 0; background: var(--paper, #fff); border: 3px solid var(--ink); border-radius: 18px; padding: 18px 22px; box-shadow: 5px 5px 0 var(--orange); }
+.fast.is-full { background: #efeaf6; box-shadow: 5px 5px 0 var(--ink); }
+.fast-head { display: flex; align-items: center; gap: 10px; }
+.fast-kicker { font-size: 12px; font-weight: 800; letter-spacing: .12em; color: var(--paper, #fff); background: var(--orange); border: 2px solid var(--ink); border-radius: 6px; padding: 1px 7px; }
+.fast h3 { font-family: var(--display); font-weight: 400; font-size: 26px; line-height: 1.1; margin: 0; }
+.fast-pill { margin-left: auto; flex: none; font-size: 13px; font-weight: 700; border: 2px solid var(--ink); border-radius: 999px; padding: 3px 10px; background: var(--yellow); }
+.fast.is-full .fast-pill { background: var(--ink); color: var(--paper, #fff); }
+.fast-desc { margin: 10px 0 0; font-size: 15px; }
+.fast-list { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 6px; }
+.fast-list li { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; font-size: 15px; }
+.fast-list em { font-style: normal; color: var(--muted); font-size: 13px; }
+.fast-sub { margin: 8px 0 0; font-size: 14px; color: var(--muted); }
 .slot-note { text-align: center; margin-top: 22px; font-size: 13px; color: var(--muted); }
 .slot-badge {
   display: inline-flex; align-items: center; gap: 8px; margin-top: 18px; text-decoration: none; color: var(--ink);
@@ -456,6 +469,8 @@ a.credit:hover b { text-decoration: underline; }
   .steps li:nth-child(even) { transform: none; }
   .steps li:last-child { grid-column: 1 / -1; }
   .slots { grid-template-columns: minmax(0, 340px); }
+  .fast { max-width: 340px; padding: 16px 18px; }
+  .fast h3 { font-size: 22px; }
   .slot:nth-child(2) { transform: none; }
 }
 

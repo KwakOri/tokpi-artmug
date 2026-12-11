@@ -626,6 +626,56 @@
     }
   }
 
+  /* ---------- 빠른 마감(큐 #238) ---------- */
+  function fastState(r) {
+    var ym = /(\d{4})\D+(\d{1,2})/.exec(r[0] || '');
+    var total = Math.max(0, parseInt(r[1], 10) || 0);
+    var booked = Math.max(0, parseInt(r[2], 10) || 0);
+    var left = Math.max(0, total - booked);
+    var st = String(r[4] || '').trim();
+    var extra = parseInt(String(r[5] || '').replace(/[^0-9]/g, ''), 10);
+    var period = String(r[6] || '').trim();
+    return {
+      month: ym ? ym[1] + '-' + ('0' + ym[2]).slice(-2) : '',
+      left: left, open: st !== '마감' && left > 0,
+      extra: extra > 0 ? extra : null, period: period && period !== '미정' ? period : '',
+      note: String(r[7] || '').trim(),
+    };
+  }
+
+  function renderFast(rows) {
+    var box = $('#fastBox');
+    if (!box) return;
+    var now = new Date();
+    var cur = now.getFullYear() + '-' + ('0' + (now.getMonth() + 1)).slice(-2);
+    var list = rows.map(fastState).filter(function (s) { return /^\d{4}-\d{2}$/.test(s.month) && s.month >= cur; });
+    var open = list.filter(function (s) { return s.open; });
+    box.classList.toggle('is-full', !open.length);
+    $('#fastPill').textContent = open.length ? open.reduce(function (n, s) { return n + s.left; }, 0) + '자리 남음' : '마감';
+    $('#fastList').innerHTML = open.map(function (s) {
+      var bits = [s.left + '자리'];
+      if (s.extra) bits.push('추가 ' + s.extra.toLocaleString('ko-KR') + '원');
+      if (s.period) bits.push(s.period);
+      return '<li><b>' + monthLabel(s.month).replace(/<\/?small>/g, '').replace('년', '년 ') + '</b><span>' + bits.join(' · ') + '</span>' + (s.note ? '<em>' + s.note + '</em>' : '') + '</li>';
+    }).join('');
+    $('#fastList').hidden = !open.length;
+    $('#fastSub').hidden = !!open.length;
+    box.hidden = false;
+    sendHeight(true);
+  }
+
+  if (C.fast) {
+    var fastRows = /[?&]fast=demo\b/.test(location.search) ? C.fast.demo : C.fast.rows || [];
+    if (C.fast.csvUrl && fastRows === C.fast.rows) {
+      fetch(C.fast.csvUrl, { cache: 'no-store' })
+        .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
+        .then(function (t) { renderFast(parseCsv(t).slice(1)); })
+        .catch(function () { renderFast(fastRows); });
+    } else {
+      renderFast(fastRows);
+    }
+  }
+
   /* ---------- 신청 양식 복사 ---------- */
   var toastTimer;
   function toast(msg) {
