@@ -667,6 +667,10 @@
    * 칸마다 톡피 아이콘(#261)만 보이고 자리 수 문구는 없다(#247). 다 차면 「마감」 + SOLD OUT.
    * 시트 「빠른 마감」 탭 한 줄: 전체 | 사용 중 | 남음 | 상태(받는 중·마감). 빠른 마감 주문이 납품·완료되면 칸이 빈다.
    */
+  /* 찬 칸 톡피 뒤 불꽃(큐 #263): 바깥 주황 · 가운데 살구 · 속 노랑 + 불똥 둘. 움직임은 style.css .fire-*.
+   * <use>로 쓰면 symbol 틀에 잘리고 transform-box가 안 먹어서 칸마다 path를 그대로 넣는다 */
+  var FAST_FIRE = '<g class="fire-outer"><path fill="#ff7a1a" stroke="#1b1530" stroke-width="3.5" stroke-linejoin="round" d="M50 4C56 18 66 22 70 34C74 26 73 19 70 11C85 23 95 44 93 62C91 82 73 96 50 96C27 96 9 82 7 62C5 45 14 31 25 22C24 31 26 38 30 43C32 28 42 18 50 4Z"/></g><g class="fire-mid"><path fill="#ffb547" d="M50 24C57 37 68 44 70 58C72 75 63 89 50 89C37 89 28 77 30 62C31 52 38 45 41 38C43 46 45 50 48 53C47 42 47 33 50 24Z"/></g><g class="fire-core"><path fill="#ffd23f" d="M50 50C56 59 61 66 61 75C61 83 56 89 50 89C44 89 39 83 39 76C39 68 45 61 50 50Z"/></g><circle class="fire-spark s1" cx="22" cy="30" r="4" fill="#ffd23f" stroke="#1b1530" stroke-width="2"/><circle class="fire-spark s2" cx="80" cy="22" r="3.2" fill="#ff7a1a" stroke="#1b1530" stroke-width="2"/>';
+
   function renderFast(rows) {
     var box = $('#fastSlot');
     if (!box || !rows.length) return;
@@ -676,11 +680,12 @@
     var left = total - used;
     var kind = ((r[3] || '').trim() === '마감' || left <= 0) ? 'full' : 'open';
     if (!total) kind = 'full';
-    /* 칸마다 톡피 아이콘 하나(큐 #261): 찬 칸 = 톡피 심볼, 빈 칸 = 같은 윤곽을 점선으로. 칸 수는 시트 「전체」를 따른다 */
+    /* 칸마다 톡피 아이콘 하나(큐 #261): 찬 칸 = 톡피 심볼 + 뒤에 타는 불꽃(#263), 빈 칸 = 같은 윤곽을 점선으로. 칸 수는 시트 「전체」를 따른다 */
     var seats = '';
     for (var i = 0; i < total; i++) {
       seats += i < used
-        ? '<svg class="fast-seat is-booked" viewBox="-6 -6 677 687" aria-hidden="true" focusable="false"><use href="#tokpiSeatOn"/></svg>'
+        ? '<span class="fast-seat-wrap is-booked"><svg class="fast-fire" viewBox="0 0 100 100" aria-hidden="true" focusable="false">' + FAST_FIRE + '</svg>' +
+          '<svg class="fast-seat is-booked" viewBox="-6 -6 677 687" aria-hidden="true" focusable="false"><use href="#tokpiSeatOn"/></svg></span>'
         : '<svg class="fast-seat" viewBox="-6 -6 677 687" aria-hidden="true" focusable="false"><use href="#tokpiSeatOutline"/></svg>';
     }
     box.className = 'slot slot-fast is-' + kind;

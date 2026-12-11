@@ -432,11 +432,27 @@ a.credit:hover b { text-decoration: underline; }
 /* 빠른 마감 칸 = 톡피 아이콘(큐 #261). 빈 칸은 톡피 바깥 윤곽만 점선(속 비움), 찬 칸은 톡피 심볼.
    viewBox 677 단위 → 46px 이라 선 굵기·점선 길이는 path 단위(약 0.068px/단위) */
 .svg-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
-.slot-fast .fast-seats { gap: 12px; }
 .fast-seat { display: block; width: 46px; height: 47px; overflow: visible; }
 .fast-seat use { fill: none; stroke: #c79400; stroke-width: 40; stroke-dasharray: 95 60; stroke-linecap: round; stroke-linejoin: round; }
 .fast-seat.is-booked use { stroke: none; }
-.fast-seat.is-booked { filter: drop-shadow(2px 2px 0 var(--orange)); }
+.fast-seat.is-booked { position: relative; }
+/* 찬 칸 톡피 뒤 불꽃(큐 #263): SVG 세 겹 + 불똥 둘, transform·opacity 만 움직인다(filter 없음).
+   불꽃이 톡피 위로 솟는 만큼 칸 줄에 위 여백을 둔다 */
+.slot-fast .fast-seats { padding-top: 18px; align-items: flex-end; gap: 22px; }
+.fast-seat-wrap { position: relative; display: block; }
+.fast-fire { position: absolute; left: 50%; bottom: -2px; width: 72px; height: 72px; margin-left: -36px; overflow: visible; pointer-events: none; }
+.fast-fire g, .fast-fire circle { transform-box: fill-box; transform-origin: 50% 100%; }
+.fire-outer { animation: fire-outer 0.9s ease-in-out infinite alternate; }
+.fire-mid { animation: fire-mid 0.7s ease-in-out infinite alternate; }
+.fire-core { animation: fire-core 0.5s ease-in-out infinite alternate; }
+.fire-spark { opacity: 0; animation: fire-spark 1.4s ease-out infinite; }
+.fire-spark.s2 { animation-delay: .7s; }
+.fast-seat-wrap + .fast-seat-wrap .fast-fire g, .fast-seat-wrap + .fast-seat-wrap .fast-fire circle { animation-delay: -.35s; }
+@keyframes fire-outer { 0% { transform: scale(1, 1) skewX(-3deg); } 50% { transform: scale(1.04, 1.1) skewX(2deg); } 100% { transform: scale(.97, .94) skewX(4deg); } }
+@keyframes fire-mid { 0% { transform: scale(1, .92) skewX(3deg); } 100% { transform: scale(1.05, 1.12) skewX(-4deg); } }
+@keyframes fire-core { 0% { transform: scale(.9, .9); opacity: .85; } 100% { transform: scale(1.08, 1.15); opacity: 1; } }
+@keyframes fire-spark { 0% { opacity: 0; transform: translate(0, 0) scale(.6); } 20% { opacity: 1; } 100% { opacity: 0; transform: translate(0, -26px) scale(1); } }
+@media (prefers-reduced-motion: reduce) { .fast-fire g, .fast-fire circle { animation: none; } .fire-spark { opacity: 0; } }
 .slot-fast .slot-pill { justify-self: end; }
 .slot.slot-fast { transform: none; }
 .slot-fast.is-full { background: #f3efe2; }
