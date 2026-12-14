@@ -133,6 +133,9 @@
     H + '#topbtn1,' + H + '#topbtn2{position:relative!important;}',
     H + '#topbtn1::after,' + H + '#topbtn2::after{content:"";position:absolute;left:-10px;right:0;top:100%;height:16px;}',
     H + '#topbtn1{background:' + YELLOW + '!important;color:' + INK + '!important;border:2px solid ' + YELLOW + '!important;}',
+    /* 마이페이지 알림 수 배지(로그인 때만 #topbtn1 안에 생기는 아트머그 #badge_sum): #topbtn1을 relative로 바꾼(#251) 뒤 노란 버튼 배경 뒤로 깔림 →
+     * 앞으로 올리고 버튼 오른쪽 위 모서리에 걸치게, 숫자 정가운데, 남색 테두리로 노랑과 구분(큐 #280) */
+    H + '#topUtil #badge_sum{position:absolute!important;z-index:3!important;top:-7px!important;right:-6px!important;left:auto!important;margin:0!important;display:flex!important;align-items:center!important;justify-content:center!important;min-width:18px!important;width:auto!important;height:18px!important;padding:0 5px 1px!important;border-radius:999px!important;box-sizing:border-box!important;background:' + ORANGE + '!important;color:#fff!important;box-shadow:0 0 0 2px ' + INK + '!important;font-family:' + BODY + '!important;font-size:11px!important;font-weight:700!important;line-height:1!important;letter-spacing:0!important;white-space:nowrap!important;}',
     H + '#topbtn2{background:transparent!important;color:' + PAPER + '!important;border:2px solid ' + PAPER + '!important;}',
     H + '#topbtn1:hover,' + H + '#topbtn2:hover{background:' + LILAC + '!important;color:' + INK + '!important;border-color:' + LILAC + '!important;}',
     H + '#top_menu div{background-color:' + INK + '!important;}',
