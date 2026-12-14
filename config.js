@@ -42,9 +42,9 @@ window.TOKPI_CONFIG = {
     { id: 'private', label: '포트폴리오 비공개', short: '비공개', pair: 'portfolio', kind: 'won', value: 40000 },
     /* 미루기를 켜면 신청 양식에 「공개 희망일」 칸이 나온다. info: 이름 옆 「!」 아이콘에 띄울 안내(줄바꿈은 \n) */
     { id: 'delay', label: '포트폴리오 미루기', short: '미루기', pair: 'portfolio', kind: 'won', value: 20000,
-      info: '작업 마감 예정일 기준으로 60일까지는 미루기 옵션 추가 없이 미루기 가능.\n마감 예정일보다 빨리 작업이 완료되어도 미루기는 마감 예정일 기준으로 계산.',
+      info: '작업 마감 예정일 기준으로 30일까지는 미루기 옵션 추가 없이 미루기 가능.\n마감 예정일보다 빨리 작업이 완료되어도 미루기는 마감 예정일 기준으로 계산.',
       /* 눈금표: 눈금 이름(at: 줄 위 위치 %)과 강조 구간(from~to %, 위에 label). 글 위에 그림으로 보인다 */
-      infoTimeline: { ticks: [{ at: 0, label: '주문 날짜' }, { at: 30, label: '작업 완료', soft: true }, { at: 55, label: '예상 마감일' }, { at: 100, label: '미루기 무료 기간' }], span: { from: 55, to: 100, label: '60일' } } },
+      infoTimeline: { ticks: [{ at: 0, label: '주문 날짜' }, { at: 30, label: '작업 완료', soft: true }, { at: 55, label: '예상 마감일' }, { at: 100, label: '미루기 무료 기간' }], span: { from: 55, to: 100, label: '30일' } } },
   ],
   /* pair로 묶인 칸의 제목 */
   pairs: { rush: '빠른 마감', portfolio: '포트폴리오' },
