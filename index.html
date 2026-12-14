@@ -117,7 +117,13 @@
       </defs>
     </svg>
     <article class="slot slot-fast" id="fastSlot" hidden></article>
-    <div class="slots" id="slotList"></div>
+    <!-- 슬롯 월 넘기기(큐 #277): 한 화면에 slots.months장, ◀ ▶로 한 달씩. 넓은 화면은 카드 양옆, 좁은 화면은 카드 위 한 줄 -->
+    <div class="slot-pager" id="slotPager">
+      <button type="button" class="car-btn slot-prev" aria-label="이전 달" hidden>&#9664;</button>
+      <span class="slot-range" id="slotRange" aria-live="polite" hidden></span>
+      <div class="slots" id="slotList"></div>
+      <button type="button" class="car-btn slot-next" aria-label="다음 달" hidden>&#9654;</button>
+    </div>
     <p class="slot-note" id="slotNote">슬롯 현황은 몇 분 늦게 반영될 수 있어요. 남은 자리는 문의 때 다시 확인해 드려요.</p>
   </section>
 

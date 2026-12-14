@@ -393,6 +393,9 @@ a.credit:hover b { text-decoration: underline; }
 .toast.in-frame { position: absolute; bottom: auto; }
 
 /* 슬롯 */
+/* 월 넘기기(큐 #277): 넓은 화면은 ◀ 카드 3장 ▶, 좁은 화면은 위 한 줄(◀ 달 범위 ▶) 아래 카드 */
+.slot-pager { display: grid; grid-template-columns: auto auto auto; justify-content: center; align-items: center; gap: 18px; }
+.slot-range { display: none; }
 .slots { display: grid; grid-template-columns: repeat(3, minmax(0, 260px)); justify-content: center; gap: 22px; }
 .slot {
   position: relative; background: var(--paper); border: var(--line); border-radius: 22px;
@@ -511,6 +514,12 @@ a.credit:hover b { text-decoration: underline; }
   .steps li:nth-child(even) { transform: none; }
   .steps li:last-child { grid-column: 1 / -1; }
   .slots { grid-template-columns: minmax(0, 340px); }
+  .slot-pager { display: block; }
+  .slot-pager.is-paged { display: grid; grid-template-columns: 48px minmax(0, 244px) 48px; grid-template-areas: 'prev range next' 'list list list'; column-gap: 12px; row-gap: 18px; }
+  .slot-pager .slot-prev { grid-area: prev; }
+  .slot-pager .slot-next { grid-area: next; }
+  .slot-pager .slots { grid-area: list; }
+  .slot-range:not([hidden]) { display: block; grid-area: range; text-align: center; font-family: var(--display); font-size: 22px; line-height: 1.2; }
   /* 모바일·태블릿: 빠른 마감은 일반 슬롯 카드와 같은 크기 카드(위: 제목·알약, 아래: 달·점) */
   .slot-fast { max-width: 340px; grid-template-columns: 1fr auto; grid-template-areas: 'title pill' 'mid mid'; padding: 18px 20px 16px; margin-bottom: 22px; }
   .slot-fast .fast-title { grid-area: title; }
@@ -545,6 +554,7 @@ a.credit:hover b { text-decoration: underline; }
   .car-btn { position: absolute; z-index: 2; top: calc(50% - 30px); width: 40px; height: 40px; font-size: 14px; }
   .car-prev { left: -10px; }
   .car-next { right: -10px; }
+  .slot-pager .car-btn { position: static; width: 44px; height: 44px; font-size: 14px; }
   .order { grid-template-columns: 1fr; padding: 22px 18px; }
   .closing { flex-direction: column; text-align: center; padding: 40px 20px; }
   .closing img { width: 140px; }

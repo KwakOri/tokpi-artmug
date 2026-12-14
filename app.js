@@ -624,26 +624,75 @@
     sendHeight(true);
   }
 
+  /* 슬롯 월 넘기기(큐 #277): 이번 달부터 시트에 상태가 적힌 달 전부를 slotAll에 두고, 한 화면에 slots.months장씩 ◀ ▶로 한 달씩 넘긴다.
+   * 배지·안내(slotFirst)는 화면 위치와 상관없이 전체에서 처음 「열림」인 달을 본다. */
+  var slotAll = [], slotAt = 0;
+  var slotPer = function () { return C.slots.months || 3; };
+  var plainMonth = function (s) { return s.label.replace(/<small>(.*?)<\/small>/, '$1 '); };
+
+  function slotCard(s) {
+    var dots = '';
+    for (var i = 0; i < s.total; i++) dots += '<i class="' + (i < s.booked ? 'is-booked' : '') + '"></i>';
+    var sale = promo && s.month === promo.month && (s.kind === 'open' || s.kind === 'soon');
+    return '<article class="slot is-' + s.kind + (sale ? ' is-sale' : '') + '">' +
+      (sale ? '<span class="slot-sale">' + promo.tag + ' ' + promo.percent + '% 할인</span>' : '') +
+      '<div class="slot-top"><h3>' + s.label + '</h3><span class="slot-pill">' + SLOT_PILL[s.kind](s) + '</span></div>' +
+      (s.kind === 'off' ? '' : '<div class="slot-dots" aria-label="전체 ' + s.total + '자리 중 ' + s.booked + '자리 예약">' + dots + '</div>') +
+      '<p class="slot-sub">' + (s.note || (s.kind === 'open' ? s.total + '자리 중 ' + s.booked + '자리 예약' : s.kind === 'off' ? '이달은 작업을 쉬어요' : '')) + '</p>' +
+      '</article>';
+  }
+
+  function showSlotPage() {
+    var per = slotPer(), max = Math.max(0, slotAll.length - per);
+    slotAt = Math.min(Math.max(0, slotAt), max);
+    var shown = slotAll.slice(slotAt, slotAt + per);
+    $('#slotList').innerHTML = shown.map(slotCard).join('');
+    var paged = slotAll.length > per;
+    $('#slotPager').classList.toggle('is-paged', paged);
+    $('.slot-prev').hidden = $('.slot-next').hidden = $('#slotRange').hidden = !paged;
+    $('.slot-prev').disabled = slotAt <= 0;
+    $('.slot-next').disabled = slotAt >= max;
+    var a = shown[0], b = shown[shown.length - 1];
+    /* 같은 해면 뒤쪽 해는 뺀다: 「2028년 2월 – 4월」 */
+    $('#slotRange').textContent = plainMonth(a) + (a === b ? '' : ' – ' + (a.month.slice(0, 4) === b.month.slice(0, 4) ? (+b.month.slice(5, 7)) + '월' : plainMonth(b)));
+    sendHeight(true);
+  }
+
+  function moveSlots(step) {
+    var before = slotAt;
+    slotAt += step;
+    showSlotPage();
+    return slotAt !== before;
+  }
+
+  $('.slot-prev').addEventListener('click', function () { moveSlots(-1); });
+  $('.slot-next').addEventListener('click', function () { moveSlots(1); });
+  /* 휴대폰: 카드 위를 옆으로 밀어도 넘어간다 */
+  (function () {
+    var x0 = null, y0 = 0;
+    var box = $('#slotList');
+    box.addEventListener('touchstart', function (e) { var t = e.touches[0]; x0 = t.clientX; y0 = t.clientY; }, { passive: true });
+    box.addEventListener('touchend', function (e) {
+      if (x0 == null) return;
+      var t = e.changedTouches[0], dx = t.clientX - x0, dy = t.clientY - y0;
+      x0 = null;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5 && slotAll.length > slotPer()) moveSlots(dx < 0 ? 1 : -1);
+    }, { passive: true });
+  })();
+
   function renderSlots(rows) {
     var now = new Date();
     var cur = now.getFullYear() + '-' + ('0' + (now.getMonth() + 1)).slice(-2);
-    var list = rows.map(slotState).filter(function (s) { return /^\d{4}-\d{2}/.test(s.month) && s.month.slice(0, 7) >= cur; }).slice(0, C.slots.months || 3);
-    if (!list.length) { slotFirst = null; return; }
-    $('#slotList').innerHTML = list.map(function (s) {
-      var dots = '';
-      for (var i = 0; i < s.total; i++) dots += '<i class="' + (i < s.booked ? 'is-booked' : '') + '"></i>';
-      var sale = promo && s.month === promo.month && (s.kind === 'open' || s.kind === 'soon');
-      return '<article class="slot is-' + s.kind + (sale ? ' is-sale' : '') + '">' +
-        (sale ? '<span class="slot-sale">' + promo.tag + ' ' + promo.percent + '% 할인</span>' : '') +
-        '<div class="slot-top"><h3>' + s.label + '</h3><span class="slot-pill">' + SLOT_PILL[s.kind](s) + '</span></div>' +
-        (s.kind === 'off' ? '' : '<div class="slot-dots" aria-label="전체 ' + s.total + '자리 중 ' + s.booked + '자리 예약">' + dots + '</div>') +
-        '<p class="slot-sub">' + (s.note || (s.kind === 'open' ? s.total + '자리 중 ' + s.booked + '자리 예약' : s.kind === 'off' ? '이달은 작업을 쉬어요' : '')) + '</p>' +
-        '</article>';
-    }).join('');
+    /* 상태 칸이 빈 줄은 표시할 의미가 없으니 뺀다 */
+    slotAll = rows.filter(function (r) { return (r[3] || '').trim(); }).map(slotState)
+      .filter(function (s) { return /^\d{4}-\d{2}/.test(s.month) && s.month.slice(0, 7) >= cur; });
+    if (!slotAll.length) { slotFirst = null; return; }
+    slotAt = 0;
+    showSlotPage();
     $('#slot').hidden = false;
     $$('[data-slot-link]').forEach(function (a) { a.hidden = false; });
     sections = $$('.nav-links a').map(function (a) { return document.getElementById(a.getAttribute('data-go')); });
-    slotFirst = list.filter(function (s) { return s.kind === 'open'; })[0] || false;
+    slotFirst = slotAll.filter(function (s) { return s.kind === 'open'; })[0] || false;
     sendHeight(true);
     decideSlot();
   }
