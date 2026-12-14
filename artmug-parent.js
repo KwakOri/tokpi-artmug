@@ -133,10 +133,10 @@
     H + '#topbtn1,' + H + '#topbtn2{position:relative!important;}',
     H + '#topbtn1::after,' + H + '#topbtn2::after{content:"";position:absolute;left:-10px;right:0;top:100%;height:16px;}',
     H + '#topbtn1{background:' + YELLOW + '!important;color:' + INK + '!important;border:2px solid ' + YELLOW + '!important;}',
-    /* 마이페이지 알림 수 배지(로그인 때만 #topbtn1 안에 있는 아트머그 #badge_sum): #topbtn1을 relative로 바꾼(#251) 뒤 노란 버튼 배경 뒤로 깔림 →
+    /* 마이페이지 알림 수 배지(로그인 때만 #topbtn1 옆에 생기는 아트머그 #badge_sum, watchBadge가 #topbtn1 안으로 옮김·top -6px = 의뢰게시판 배지와 같은 높이, 큐 #284): #topbtn1을 relative로 바꾼(#251) 뒤 노란 버튼 배경 뒤로 깔림 →
      * 앞으로 올리고 버튼 오른쪽 위 모서리에 걸치게(큐 #280). #badge_sum은 빈 껍데기이고 알림이 있을 때만 아트머그 badge_sum(n)이
      * 안에 <div class='badge'>n</div>을 넣는다 → 원은 안쪽 .badge에만 그리고, 비었거나 0이면 껍데기째 숨김(tokpi-badge-off, 큐 #283) */
-    H + '#topUtil #badge_sum{position:absolute!important;z-index:3!important;top:-7px!important;right:-6px!important;left:auto!important;margin:0!important;padding:0!important;width:auto!important;height:auto!important;background:none!important;border:0!important;box-shadow:none!important;line-height:0!important;}' +
+    H + '#topUtil #badge_sum{position:absolute!important;z-index:3!important;top:-6px!important;right:-6px!important;left:auto!important;margin:0!important;padding:0!important;width:auto!important;height:auto!important;background:none!important;border:0!important;box-shadow:none!important;line-height:0!important;}' +
     H + '#topUtil #badge_sum:empty,' + H + '#topUtil #badge_sum.tokpi-badge-off{display:none!important;}' +
     H + '#topUtil #badge_sum .badge{position:static!important;float:none!important;margin:0!important;display:flex!important;align-items:center!important;justify-content:center!important;min-width:18px!important;width:auto!important;height:18px!important;padding:0 5px 1px!important;border-radius:999px!important;box-sizing:border-box!important;background:' + ORANGE + '!important;color:#fff!important;box-shadow:0 0 0 2px ' + INK + '!important;font-family:' + BODY + '!important;font-size:11px!important;font-weight:700!important;line-height:1!important;letter-spacing:0!important;white-space:nowrap!important;}' +
     H + '#topbtn2{background:transparent!important;color:' + PAPER + '!important;border:2px solid ' + PAPER + '!important;}',
@@ -391,6 +391,10 @@
     var el = document.getElementById('badge_sum');
     if (!el || el === badgeWatched) return;
     badgeWatched = el;
+    /* 로그인 화면에서 #badge_sum은 #topbtn1 안이 아니라 옆(형제)이라 위치 기준이 띠 맨 위(0)가 됨 → top:-7px이면 띠 위로 반쯤 나가 잘림.
+     * 버튼 안으로 옮겨 기준을 노란 버튼으로 고정(id·badge_sum(n)은 그대로 동작, 큐 #284) */
+    var btn = document.getElementById('topbtn1');
+    if (btn && !btn.contains(el) && el.closest && el.closest('#topUtil')) btn.appendChild(el);
     syncBadge(el);
     if (window.MutationObserver) {
       new MutationObserver(function () { syncBadge(el); }).observe(el, { childList: true, subtree: true, characterData: true });
