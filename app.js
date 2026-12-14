@@ -686,6 +686,12 @@
     /* 상태 칸이 빈 줄은 표시할 의미가 없으니 뺀다 */
     slotAll = rows.filter(function (r) { return (r[3] || '').trim(); }).map(slotState)
       .filter(function (s) { return /^\d{4}-\d{2}/.test(s.month) && s.month.slice(0, 7) >= cur; });
+    /* 큐 #278: 마지막 「열림」·「마감」·「휴식」 달까지 전부 + 그 뒤 첫 「오픈 예정」 한 장까지만(그 뒤 달은 아직 막혀 있으니 안 보인다).
+     * 그런 달이 하나도 없으면 첫 「오픈 예정」 달까지. */
+    var lastSet = -1;
+    slotAll.forEach(function (s, i) { if (s.kind !== 'soon') lastSet = i; });
+    for (var k = lastSet + 1; k < slotAll.length; k++) if (slotAll[k].kind === 'soon') { lastSet = k; break; }
+    slotAll = slotAll.slice(0, lastSet + 1);
     if (!slotAll.length) { slotFirst = null; return; }
     slotAt = 0;
     showSlotPage();
