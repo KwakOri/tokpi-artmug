@@ -693,7 +693,10 @@
     for (var k = lastSet + 1; k < slotAll.length; k++) if (slotAll[k].kind === 'soon') { lastSet = k; break; }
     slotAll = slotAll.slice(0, lastSet + 1);
     if (!slotAll.length) { slotFirst = null; return; }
-    slotAt = 0;
+    /* 처음 화면: 가장 가까운 「열림」 달을 가운데 칸에(큐 #278 추가). 앞이 모자라면 왼쪽 끝, 뒤가 모자라면 showSlotPage가 오른쪽 끝에 맞춘다. 열린 달이 없으면 처음부터 */
+    var firstOpen = -1;
+    slotAll.some(function (s, i) { if (s.kind === 'open') { firstOpen = i; return true; } });
+    slotAt = firstOpen < 0 ? 0 : firstOpen - Math.floor(slotPer() / 2);
     showSlotPage();
     $('#slot').hidden = false;
     $$('[data-slot-link]').forEach(function (a) { a.hidden = false; });
