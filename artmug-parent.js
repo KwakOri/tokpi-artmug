@@ -133,9 +133,12 @@
     H + '#topbtn1,' + H + '#topbtn2{position:relative!important;}',
     H + '#topbtn1::after,' + H + '#topbtn2::after{content:"";position:absolute;left:-10px;right:0;top:100%;height:16px;}',
     H + '#topbtn1{background:' + YELLOW + '!important;color:' + INK + '!important;border:2px solid ' + YELLOW + '!important;}',
-    /* 마이페이지 알림 수 배지(로그인 때만 #topbtn1 안에 생기는 아트머그 #badge_sum): #topbtn1을 relative로 바꾼(#251) 뒤 노란 버튼 배경 뒤로 깔림 →
-     * 앞으로 올리고 버튼 오른쪽 위 모서리에 걸치게, 숫자 정가운데, 남색 테두리로 노랑과 구분(큐 #280) */
-    H + '#topUtil #badge_sum{position:absolute!important;z-index:3!important;top:-7px!important;right:-6px!important;left:auto!important;margin:0!important;display:flex!important;align-items:center!important;justify-content:center!important;min-width:18px!important;width:auto!important;height:18px!important;padding:0 5px 1px!important;border-radius:999px!important;box-sizing:border-box!important;background:' + ORANGE + '!important;color:#fff!important;box-shadow:0 0 0 2px ' + INK + '!important;font-family:' + BODY + '!important;font-size:11px!important;font-weight:700!important;line-height:1!important;letter-spacing:0!important;white-space:nowrap!important;}',
+    /* 마이페이지 알림 수 배지(로그인 때만 #topbtn1 안에 있는 아트머그 #badge_sum): #topbtn1을 relative로 바꾼(#251) 뒤 노란 버튼 배경 뒤로 깔림 →
+     * 앞으로 올리고 버튼 오른쪽 위 모서리에 걸치게(큐 #280). #badge_sum은 빈 껍데기이고 알림이 있을 때만 아트머그 badge_sum(n)이
+     * 안에 <div class='badge'>n</div>을 넣는다 → 원은 안쪽 .badge에만 그리고, 비었거나 0이면 껍데기째 숨김(tokpi-badge-off, 큐 #283) */
+    H + '#topUtil #badge_sum{position:absolute!important;z-index:3!important;top:-7px!important;right:-6px!important;left:auto!important;margin:0!important;padding:0!important;width:auto!important;height:auto!important;background:none!important;border:0!important;box-shadow:none!important;line-height:0!important;}' +
+    H + '#topUtil #badge_sum:empty,' + H + '#topUtil #badge_sum.tokpi-badge-off{display:none!important;}' +
+    H + '#topUtil #badge_sum .badge{position:static!important;float:none!important;margin:0!important;display:flex!important;align-items:center!important;justify-content:center!important;min-width:18px!important;width:auto!important;height:18px!important;padding:0 5px 1px!important;border-radius:999px!important;box-sizing:border-box!important;background:' + ORANGE + '!important;color:#fff!important;box-shadow:0 0 0 2px ' + INK + '!important;font-family:' + BODY + '!important;font-size:11px!important;font-weight:700!important;line-height:1!important;letter-spacing:0!important;white-space:nowrap!important;}' +
     H + '#topbtn2{background:transparent!important;color:' + PAPER + '!important;border:2px solid ' + PAPER + '!important;}',
     H + '#topbtn1:hover,' + H + '#topbtn2:hover{background:' + LILAC + '!important;color:' + INK + '!important;border-color:' + LILAC + '!important;}',
     H + '#top_menu div{background-color:' + INK + '!important;}',
@@ -377,11 +380,29 @@
     }
   }
 
+  /* 마이페이지 배지: 알림이 없으면(비었음·공백·0) 숨김. 아트머그가 나중에 badge_sum(n)으로 숫자를 바꿔 넣어도 따라간다(큐 #283) */
+  var badgeWatched = null;
+  function syncBadge(el) {
+    var t = (el.textContent || '').trim();
+    var off = t === '' || t === '0';
+    if (el.classList.contains('tokpi-badge-off') !== off) el.classList.toggle('tokpi-badge-off', off);
+  }
+  function watchBadge() {
+    var el = document.getElementById('badge_sum');
+    if (!el || el === badgeWatched) return;
+    badgeWatched = el;
+    syncBadge(el);
+    if (window.MutationObserver) {
+      new MutationObserver(function () { syncBadge(el); }).observe(el, { childList: true, subtree: true, characterData: true });
+    }
+  }
+
   function setup() {
     injectStyle();
     injectHostStyle();
     keepPriceTogether();
     unlockDetail();
+    watchBadge();
     sendViewport();
   }
 
